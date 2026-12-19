@@ -1,0 +1,17 @@
+{
+  "name": "ਸਾਡਾ ਭਾਈਚਾਰਾ — Indian Community Spain",
+  "short_name": "ਭਾਈਚਾਰਾ",
+  "description": "Indian Community Spain — ਸਪੇਨ ਵਿੱਚ ਕੰਮ, ਬੰਦੇ, ਰਿਹਾਇਸ਼ ਤੇ ਸਲਾਹ",
+  "lang": "pa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8EE",
+  "theme_color": "#0B1E4A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
