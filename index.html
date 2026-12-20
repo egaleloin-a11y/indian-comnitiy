@@ -205,6 +205,8 @@ details.ins-more .ins-box{border-width:1px;border-color:#E7CBA9;background:#fff}
 .ad-pic{position:relative;height:300px;background:var(--c);display:flex;align-items:center;justify-content:center;color:#fff}
 .ad-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ad-offer{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(11,30,74,.86);color:#FFE9A8;font-family:'Baloo Paaji 2',sans-serif;font-weight:800;font-size:20px;line-height:1.25}
+.ad-menu{display:flex;flex-wrap:wrap;gap:6px}
+.ad-menu span{padding:5px 11px;border-radius:999px;background:#FFF1E6;color:#9A3412;font-size:14px;font-weight:600;border:1px solid #FDBA74}
 .ad-note{margin:4px 0 0;font-size:12px;color:var(--muted)}
 .ad-cat{position:absolute;top:14px;left:14px;padding:6px 13px;border-radius:999px;background:var(--c);color:#fff;font-size:14px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .ad-star{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#FFE9A8;color:#5B3A00;font-size:14px;font-weight:700}
@@ -563,7 +565,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
   </div>
   <div class="wrap">
     <span>© <span data-i18n="brand"></span></span>
-    <span><span data-i18n="foot"></span> · v29</span>
+    <span><span data-i18n="foot"></span> · v30</span>
   </div>
 </footer>
 
@@ -599,7 +601,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
     <p class="hint" data-i18n="adFormP"></p>
     <div class="fgrid">
       <div class="field"><label for="aCat" data-i18n="fCat"></label><select id="aCat"></select></div>
-      <div class="field"><label for="aCity" data-i18n="city"></label><input id="aCity" type="text" required maxlength="60"></div>
+      <div class="field"><label for="aCity" data-i18n="city"></label><input id="aCity" type="text" maxlength="60"></div>
       <div class="field full"><label for="aName" data-i18n="adName"></label><input id="aName" type="text" required maxlength="60"></div>
       <div class="field full"><label for="aOffer" data-i18n="adOffer"></label><input id="aOffer" type="text" maxlength="60"></div>
       <div class="field full"><label for="aDesc" data-i18n="adDesc"></label><textarea id="aDesc" rows="3" maxlength="300"></textarea></div>
@@ -754,7 +756,7 @@ document.getElementById('finial').innerHTML = khandaSVG('#F3D27A');
 /* ================= TEXT ================= */
 var S = {
   pa:{ adOffer:'ਫ਼ੋਟੋ ਉੱਤੇ ਵੱਡੀ ਲਾਈਨ (ਆਫ਼ਰ) — ਜਿਵੇਂ: ਅੱਜ ਦੀ ਖ਼ਾਸ ਥਾਲੀ', sampleNote:'ਉਦਾਹਰਨ ਐਡ — ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ ਵੀ ਇੱਥੇ ਮੁਫ਼ਤ ਲੱਗ ਸਕਦੀ ਹੈ', sampleAdMsg:'ਇਹ ਨਮੂਨਾ ਐਡ ਹੈ — ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ ਐਡ ਵੀ ਇਸ ਤਰ੍ਹਾਂ ਮੁਫ਼ਤ ਲੱਗ ਸਕਦੀ ਹੈ', sampleAd:'ਨਮੂਨਾ', bizH:'ਸਾਡੇ ਕਾਰੋਬਾਰ', bizP:'ਸਪੇਨ ਵਿੱਚ ਪੰਜਾਬੀ ਦੁਕਾਨਾਂ, ਰੈਸਟੋਰੈਂਟ ਤੇ ਸੇਵਾਵਾਂ — ਸਿੱਧਾ ਵਟਸਐਪ ਕਰੋ', bizAll:'ਸਾਰੇ', bizEmpty:'ਇਸ ਕਿਸਮ ਦੀ ਹਾਲੇ ਕੋਈ ਐਡ ਨਹੀਂ।', bizPromoH:'ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ ਲਗਵਾਓ — ਬਿਲਕੁਲ ਮੁਫ਼ਤ', bizPromoP:'ਐਡ ਦਾ ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲੱਗਦਾ। ਦੁਕਾਨ, ਰੈਸਟੋਰੈਂਟ ਜਾਂ ਕੋਈ ਵੀ ਸੇਵਾ — ਫ਼ੋਟੋ, ਨਾਮ, ਸ਼ਹਿਰ ਤੇ ਨੰਬਰ ਭੇਜੋ, ਅਸੀਂ ਤੁਹਾਡੀ ਐਡ ਮੁਫ਼ਤ ਲਗਾ ਦੇਵਾਂਗੇ।', bizPromoBtn:'ਸੰਪਰਕ ਕਰੋ', bizMailSub:'ਮੇਰੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ', adFeatured:'ਖ਼ਾਸ', adCall:'ਫ਼ੋਨ ਕਰੋ', adPrev:'ਪਿਛਲੀ ਐਡ', adNext:'ਅਗਲੀ ਐਡ',
-    adAdd:'+ ਨਵੀਂ ਐਡ', adFormP:'ਸਿਰਫ਼ ਐਡਮਿਨ ਲਈ। ਫ਼ੋਟੋ ਆਪੇ ਛੋਟੀ ਕਰ ਦਿੱਤੀ ਜਾਵੇਗੀ।', adName:'ਕਾਰੋਬਾਰ ਦਾ ਨਾਮ', adDesc:'ਛੋਟਾ ਵੇਰਵਾ', adHours:'ਖੁੱਲ੍ਹਣ ਦਾ ਸਮਾਂ', adPhoto:'ਫ਼ੋਟੋ', adFeat:'⭐ ਖ਼ਾਸ ਐਡ (ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਦਿਸੇ)', adSave:'ਐਡ ਪਾਓ', adSaved:'ਐਡ ਪਾ ਦਿੱਤੀ', adBig:'ਫ਼ੋਟੋ ਬਹੁਤ ਵੱਡੀ ਹੈ, ਕੋਈ ਹੋਰ ਫ਼ੋਟੋ ਚੁਣੋ', adNeed:'ਨਾਮ, ਸ਼ਹਿਰ ਅਤੇ ਸਹੀ ਨੰਬਰ ਜ਼ਰੂਰੀ ਹਨ',
+    adAdd:'+ ਨਵੀਂ ਐਡ', adFormP:'ਸਿਰਫ਼ ਐਡਮਿਨ ਲਈ। ਫ਼ੋਟੋ ਆਪੇ ਛੋਟੀ ਕਰ ਦਿੱਤੀ ਜਾਵੇਗੀ।', adName:'ਕਾਰੋਬਾਰ ਦਾ ਨਾਮ', adDesc:'ਛੋਟਾ ਵੇਰਵਾ', adHours:'ਖੁੱਲ੍ਹਣ ਦਾ ਸਮਾਂ', adPhoto:'ਫ਼ੋਟੋ', adFeat:'⭐ ਖ਼ਾਸ ਐਡ (ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਦਿਸੇ)', adSave:'ਐਡ ਪਾਓ', adSaved:'ਐਡ ਪਾ ਦਿੱਤੀ', adBig:'ਫ਼ੋਟੋ ਬਹੁਤ ਵੱਡੀ ਹੈ, ਕੋਈ ਹੋਰ ਫ਼ੋਟੋ ਚੁਣੋ', adNeed:'ਨਾਮ ਅਤੇ ਸਹੀ ਨੰਬਰ ਜ਼ਰੂਰੀ ਹਨ',
     ctH:'ਸੰਪਰਕ', ctP:'ਪੋਸਟ ਹਟਵਾਉਣੀ ਹੋਵੇ, ਕੋਈ ਸ਼ਿਕਾਇਤ ਹੋਵੇ ਜਾਂ ਪ੍ਰਬੰਧਕਾਂ ਨਾਲ ਕੋਈ ਗੱਲ ਕਰਨੀ ਹੋਵੇ, ਤਾਂ ਇਸ ਈਮੇਲ ਉੱਤੇ ਲਿਖੋ (ਪੋਸਟ ਦਾ ਸਿਰਲੇਖ ਅਤੇ ਸ਼ਹਿਰ ਜ਼ਰੂਰ ਲਿਖੋ):', pvH:'ਪ੍ਰਾਈਵੇਸੀ — ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ', pvP:'ਇਹ ਸਾਈਟ ਸਿਰਫ਼ ਉਹੀ ਰੱਖਦੀ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪ ਪੋਸਟ ਵਿੱਚ ਲਿਖਦੇ ਹੋ (ਸਿਰਲੇਖ, ਸ਼ਹਿਰ, ਵੇਰਵਾ, ਨੰਬਰ)। ਜੇ ਤੁਸੀਂ ਨੰਬਰ ਦਿਖਾਉਂਦੇ ਹੋ ਤਾਂ ਉਹ ਸਭ ਨੂੰ ਦਿਸਦਾ ਹੈ; ਲੁਕੇ ਨੰਬਰ ਵਾਲੀ ਪੋਸਟ ਉੱਤੇ ਛੱਡਿਆ ਨੰਬਰ ਸਿਰਫ਼ ਪੋਸਟ ਵਾਲੇ ਅਤੇ ਪ੍ਰਬੰਧਕ ਨੂੰ ਦਿਸਦਾ ਹੈ। ਜਾਣਕਾਰੀ Google Firebase ਉੱਤੇ ਰੱਖੀ ਜਾਂਦੀ ਹੈ। ਨਾ ਕੋਈ ਜਾਣਕਾਰੀ ਵੇਚੀ ਜਾਂਦੀ ਹੈ, ਨਾ ਇਸ਼ਤਿਹਾਰਾਂ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਆਪਣੀ ਪੋਸਟ ਜਾਂ ਨੰਬਰ ਹਟਵਾਉਣ ਲਈ ਉੱਪਰਲੀ ਈਮੇਲ ਉੱਤੇ ਲਿਖੋ।',
     fContact:'ਲੋਕ ਤੁਹਾਡੇ ਨਾਲ ਕਿਵੇਂ ਸੰਪਰਕ ਕਰਨ?', cShow:'ਮੇਰਾ ਨੰਬਰ ਦਿਖਾਓ', cHide:'ਨੰਬਰ ਲੁਕਾਓ', cHintShow:'ਤੁਹਾਡਾ ਨੰਬਰ ਪੋਸਟ ਉੱਤੇ ਸਭ ਨੂੰ ਦਿਸੇਗਾ ਅਤੇ ਲੋਕ ਸਿੱਧਾ ਵਟਸਐਪ ਕਰ ਸਕਣਗੇ।', cHintHide:'ਤੁਹਾਡਾ ਨੰਬਰ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿਸੇਗਾ। ਦਿਲਚਸਪੀ ਵਾਲੇ ਲੋਕ ਆਪਣਾ ਨੰਬਰ ਛੱਡਣਗੇ, ਜੋ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ "ਮੇਰੀਆਂ ਪੋਸਟਾਂ" ਵਿੱਚ ਦਿਸੇਗਾ — ਇਸੇ ਫ਼ੋਨ ਉੱਤੇ।',
     leadBtn:'ਆਪਣਾ ਨੰਬਰ ਛੱਡੋ', leadDone:'ਨੰਬਰ ਛੱਡ ਦਿੱਤਾ', leadH:'ਆਪਣਾ ਨੰਬਰ ਛੱਡੋ', leadP:'ਪੋਸਟ ਪਾਉਣ ਵਾਲੇ ਨੇ ਆਪਣਾ ਨੰਬਰ ਲੁਕਾਇਆ ਹੈ। ਆਪਣਾ ਫ਼ੋਨ / ਵਟਸਐਪ ਨੰਬਰ ਛੱਡੋ — ਇਹ ਸਿਰਫ਼ ਉਸਨੂੰ ਦਿਸੇਗਾ, ਹੋਰ ਕਿਸੇ ਨੂੰ ਨਹੀਂ। ਉਹ ਤੁਹਾਨੂੰ ਆਪ ਸੰਪਰਕ ਕਰੇਗਾ।', leadSend:'ਨੰਬਰ ਭੇਜੋ', leadOk:'ਨੰਬਰ ਭੇਜ ਦਿੱਤਾ — ਪੋਸਟ ਵਾਲਾ ਤੁਹਾਨੂੰ ਸੰਪਰਕ ਕਰੇਗਾ',
@@ -776,7 +778,7 @@ var S = {
     saved:'ਪੋਸਟ ਪੈ ਗਈ! (ਹਾਲੇ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ/ਕੰਪਿਊਟਰ ਉੱਤੇ ਦਿਸੇਗੀ)', savedAll:'ਪੋਸਟ ਪੈ ਗਈ! ਹੁਣ ਸਾਰਿਆਂ ਨੂੰ ਦਿਸੇਗੀ', demo:'ਇਹ ਨਮੂਨਾ ਪੋਸਟ ਹੈ', soon:'ਲੌਗ ਇਨ ਅਸਲ ਵੈੱਬਸਾਈਟ ਵਿੱਚ ਆਵੇਗਾ', none:'ਹਾਲੇ ਇੱਥੇ ਕੋਈ ਪੋਸਟ ਨਹੀਂ — ਪਹਿਲੀ ਪੋਸਟ ਤੁਸੀਂ ਪਾਓ!', now:'ਹੁਣੇ',
     when:['ਅੱਜ','ਕੱਲ੍ਹ','2 ਦਿਨ ਪਹਿਲਾਂ'], cityPh:'[ਸ਼ਹਿਰ]' },
   en:{ adOffer:'Big line on the photo (offer) — e.g. Today’s special thali', sampleNote:'Example ad — your business can be here too, free', sampleAdMsg:'This is a sample ad — your business can have one like it, free', sampleAd:'Sample', bizH:'Our businesses', bizP:'Punjabi shops, restaurants and services in Spain — WhatsApp them directly', bizAll:'All', bizEmpty:'No ads of this kind yet.', bizPromoH:'Advertise your business — completely free', bizPromoP:'Ads cost nothing. Shop, restaurant or any service — send a photo, name, city and number and we will put up your ad for free.', bizPromoBtn:'Contact us', bizMailSub:'Ad for my business', adFeatured:'Featured', adCall:'Call', adPrev:'Previous ad', adNext:'Next ad',
-    adAdd:'+ New ad', adFormP:'Admin only. The photo is made smaller automatically.', adName:'Business name', adDesc:'Short description', adHours:'Opening hours', adPhoto:'Photo', adFeat:'⭐ Featured ad (shown first)', adSave:'Add ad', adSaved:'Ad added', adBig:'Photo too large, choose another', adNeed:'Name, city and a valid number are required',
+    adAdd:'+ New ad', adFormP:'Admin only. The photo is made smaller automatically.', adName:'Business name', adDesc:'Short description', adHours:'Opening hours', adPhoto:'Photo', adFeat:'⭐ Featured ad (shown first)', adSave:'Add ad', adSaved:'Ad added', adBig:'Photo too large, choose another', adNeed:'Name and a valid number are required',
     ctH:'Contact', ctP:'To remove a post, report a problem or talk to the admins, write to this email (please include the post title and city):', pvH:'Privacy — your data', pvP:'This site only stores what you write in a post yourself (title, city, details, number). If you show your number, everyone can see it; a number left on a hidden-number post is visible only to the poster and the admin. Data is stored on Google Firebase. Nothing is sold or used for advertising. To have your post or number removed, write to the email above.',
     fContact:'How should people contact you?', cShow:'Show my number', cHide:'Hide my number', cHintShow:'Your number will be visible on the post and people can WhatsApp you directly.', cHintHide:'Nobody will see your number. Interested people leave their own number, which only you see under "My posts" — on this same phone.',
     leadBtn:'Leave your number', leadDone:'Number sent', leadH:'Leave your number', leadP:'The poster has hidden their number. Leave your phone / WhatsApp number — only they will see it, nobody else. They will contact you.', leadSend:'Send number', leadOk:'Number sent — the poster will contact you',
@@ -798,7 +800,7 @@ var S = {
     saved:'Posted! (For now it only shows on this device)', savedAll:'Posted! Everyone can see it now', demo:'This is a sample post', soon:'Log in comes in the real website', none:'No posts here yet — be the first to post!', now:'Just now',
     when:['Today','Yesterday','2 days ago'], cityPh:'[City]' },
   es:{ adOffer:'Frase grande sobre la foto (oferta) — p. ej. Thali especial del día', sampleNote:'Anuncio de ejemplo — tu negocio también puede estar aquí, gratis', sampleAdMsg:'Es un anuncio de ejemplo — tu negocio puede tener uno igual, gratis', sampleAd:'Ejemplo', bizH:'Nuestros negocios', bizP:'Tiendas, restaurantes y servicios punyabíes en España — escríbeles por WhatsApp', bizAll:'Todos', bizEmpty:'Aún no hay anuncios de este tipo.', bizPromoH:'Anuncia tu negocio — totalmente gratis', bizPromoP:'Los anuncios no cuestan nada. Tienda, restaurante o cualquier servicio — envía foto, nombre, ciudad y teléfono y publicaremos tu anuncio gratis.', bizPromoBtn:'Contactar', bizMailSub:'Anuncio para mi negocio', adFeatured:'Destacado', adCall:'Llamar', adPrev:'Anuncio anterior', adNext:'Anuncio siguiente',
-    adAdd:'+ Nuevo anuncio', adFormP:'Solo administración. La foto se reduce automáticamente.', adName:'Nombre del negocio', adDesc:'Descripción corta', adHours:'Horario', adPhoto:'Foto', adFeat:'⭐ Anuncio destacado (sale primero)', adSave:'Añadir anuncio', adSaved:'Anuncio añadido', adBig:'Foto demasiado grande, elige otra', adNeed:'Nombre, ciudad y un teléfono válido son obligatorios',
+    adAdd:'+ Nuevo anuncio', adFormP:'Solo administración. La foto se reduce automáticamente.', adName:'Nombre del negocio', adDesc:'Descripción corta', adHours:'Horario', adPhoto:'Foto', adFeat:'⭐ Anuncio destacado (sale primero)', adSave:'Añadir anuncio', adSaved:'Anuncio añadido', adBig:'Foto demasiado grande, elige otra', adNeed:'Nombre y un teléfono válido son obligatorios',
     ctH:'Contacto', ctP:'Para eliminar un anuncio, avisar de un problema o hablar con la administración, escribe a este correo (indica el título y la ciudad del anuncio):', pvH:'Privacidad — tus datos', pvP:'Este sitio solo guarda lo que tú escribes en un anuncio (título, ciudad, detalles, número). Si muestras tu número, todos pueden verlo; un número dejado en un anuncio con número oculto solo lo ven quien publicó y la administración. Los datos se guardan en Google Firebase. No se venden ni se usan para publicidad. Para eliminar tu anuncio o tu número (derecho de supresión, RGPD), escribe al correo de arriba.',
     fContact:'¿Cómo quieres que te contacten?', cShow:'Mostrar mi número', cHide:'Ocultar mi número', cHintShow:'Tu número se verá en el anuncio y la gente podrá escribirte por WhatsApp.', cHintHide:'Nadie verá tu número. Los interesados dejarán el suyo, que solo verás tú en "Mis anuncios" — en este mismo móvil.',
     leadBtn:'Deja tu número', leadDone:'Número enviado', leadH:'Deja tu número', leadP:'Quien publicó ha ocultado su número. Deja tu teléfono / WhatsApp — solo lo verá esa persona, nadie más. Te contactará.', leadSend:'Enviar número', leadOk:'Número enviado — te contactarán',
@@ -1092,10 +1094,15 @@ var ICON={
   shop:'<svg viewBox="0 0 64 64" width="110" height="110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 24l4-12h36l4 12"/><path d="M10 24h44v6a7 7 0 0 1-14 0 7 7 0 0 1-14 0 7 7 0 0 1-16 0z"/><path d="M14 36v18h36V36"/><path d="M27 54V42h10v12"/></svg>'
 };
 var SAMPLE_ADS=[
-  {id:'demo1', sample:true, img:'demo-food.svg', cat:'food', featured:true, offer:{pa:'ਅੱਜ ਦੀ ਖ਼ਾਸ ਪੰਜਾਬੀ ਥਾਲੀ — ਪਾਰਸਲ ਵੀ',en:'Today’s special Punjabi thali — takeaway too',es:'Thali punyabí especial del día — también para llevar'}, name:{pa:'ਤੰਦੂਰੀ ਤੜਕਾ',en:'Tandoori Tadka',es:'Tandoori Tadka'}, city:'Badalona', hours:'12:00–23:00',
-   desc:{pa:'ਘਰ ਵਰਗਾ ਪੰਜਾਬੀ ਖਾਣਾ — ਥਾਲੀ, ਸਰ੍ਹੋਂ ਦਾ ਸਾਗ, ਮੱਕੀ ਦੀ ਰੋਟੀ। ਪਾਰਸਲ ਵੀ ਮਿਲਦਾ ਹੈ।',en:'Home-style Punjabi food — thali, sarson da saag, makki di roti. Takeaway too.',es:'Comida punyabí casera — thali, sarson da saag, makki di roti. También para llevar.'}},
-  {id:'demo2', sample:true, img:'demo-shop.svg', cat:'shop', featured:false, offer:{pa:'ਭਾਰਤ ਤੋਂ ਤਾਜ਼ਾ ਸਾਮਾਨ — ਹਰ ਹਫ਼ਤੇ',en:'Fresh stock from India — every week',es:'Productos frescos de la India — cada semana'}, name:{pa:'ਦੇਸੀ ਬਾਜ਼ਾਰ',en:'Desi Bazaar',es:'Desi Bazaar'}, city:'Barcelona', hours:'9:00–21:00',
-   desc:{pa:'ਆਟਾ, ਦਾਲਾਂ, ਮਸਾਲੇ, ਦੇਸੀ ਘਿਓ — ਭਾਰਤ ਤੋਂ ਆਇਆ ਸਾਰਾ ਸਾਮਾਨ ਇੱਕ ਥਾਂ।',en:'Atta, dals, spices, desi ghee — everything from India in one place.',es:'Harina, legumbres, especias, ghee — todo lo de la India en un solo sitio.'}}
+  {id:'demo1', sample:true, file:'demo-1.jpg', img:'demo-food.svg', cat:'food', featured:true, menu:{pa:['ਦਾਲ ਮੱਖਣੀ','ਸ਼ਾਹੀ ਪਨੀਰ','ਸਰ੍ਹੋਂ ਦਾ ਸਾਗ','ਮੱਕੀ ਦੀ ਰੋਟੀ','ਬਟਰ ਨਾਨ','ਜੀਰਾ ਚੌਲ','ਮਿੱਠੀ ਲੱਸੀ'],en:['Dal makhani','Shahi paneer','Sarson da saag','Makki di roti','Butter naan','Jeera rice','Sweet lassi'],es:['Dal makhani','Shahi paneer','Sarson da saag','Makki di roti','Naan con mantequilla','Arroz jeera','Lassi dulce']}, name:{pa:'ਤੰਦੂਰੀ ਤੜਕਾ',en:'Tandoori Tadka',es:'Tandoori Tadka'}, hours:'12:00–23:00',
+   offer:{pa:'ਅੱਜ ਦੀ ਖ਼ਾਸ ਪੰਜਾਬੀ ਥਾਲੀ — ਪਾਰਸਲ ਵੀ',en:'Today’s special Punjabi thali — takeaway too',es:'Thali punyabí especial del día — también para llevar'},
+   desc:{pa:'ਘਰ ਵਰਗਾ ਪੰਜਾਬੀ ਖਾਣਾ — ਦਾਲ, ਸਰ੍ਹੋਂ ਦਾ ਸਾਗ, ਪਨੀਰ, ਰਾਇਤਾ, ਚੌਲ ਤੇ ਤਾਜ਼ੀਆਂ ਰੋਟੀਆਂ।',en:'Home-style Punjabi food — dal, sarson da saag, paneer, raita, rice and fresh rotis.',es:'Comida punyabí casera — dal, sarson da saag, paneer, raita, arroz y rotis recién hechos.'}},
+  {id:'demo2', sample:true, file:'demo-2.jpg', img:'demo-chai.svg', cat:'food', featured:false, menu:{pa:['ਆਲੂ ਸਮੋਸਾ','ਮਿਕਸ ਪਕੌੜੇ','ਛੋਲੇ ਭਟੂਰੇ','ਆਲੂ ਪਰਾਂਠਾ','ਮਸਾਲਾ ਚਾਹ'],en:['Aloo samosa','Mixed pakoras','Chole bhature','Aloo paratha','Masala chai'],es:['Samosa de patata','Pakoras variadas','Chole bhature','Aloo paratha','Chai masala']}, name:{pa:'ਚਾਹ ਤੇ ਸਮੋਸਾ ਕਾਰਨਰ',en:'Chai & Samosa Corner',es:'Chai & Samosa Corner'}, hours:'8:00–20:00',
+   offer:{pa:'ਗਰਮ ਸਮੋਸੇ, ਪਕੌੜੇ ਤੇ ਕੜਕ ਚਾਹ',en:'Hot samosas, pakoras and strong chai',es:'Samosas calientes, pakoras y chai bien cargado'},
+   desc:{pa:'ਸਵੇਰ ਦਾ ਨਾਸ਼ਤਾ, ਸ਼ਾਮ ਦੀ ਚਾਹ — ਹਰੀ ਤੇ ਇਮਲੀ ਦੀ ਚਟਣੀ ਨਾਲ।',en:'Morning breakfast, evening chai — with green and tamarind chutney.',es:'Desayunos y chai por la tarde — con chutney verde y de tamarindo.'}},
+  {id:'demo3', sample:true, file:'demo-3.jpg', img:'demo-sweets.svg', cat:'food', featured:false, menu:{pa:['ਮੋਤੀਚੂਰ ਲੱਡੂ','ਜਲੇਬੀ','ਗੁਲਾਬ ਜਾਮੁਨ','ਕਾਜੂ ਬਰਫ਼ੀ','ਰਸਮਲਾਈ'],en:['Motichoor laddoo','Jalebi','Gulab jamun','Kaju barfi','Rasmalai'],es:['Motichoor laddoo','Jalebi','Gulab jamun','Kaju barfi','Rasmalai']}, name:{pa:'ਮਿੱਠੀ ਹੱਟੀ',en:'Mithi Hatti Sweets',es:'Mithi Hatti Sweets'}, hours:'10:00–21:00',
+   offer:{pa:'ਲੱਡੂ, ਜਲੇਬੀ, ਗੁਲਾਬ ਜਾਮੁਨ — ਵਿਆਹਾਂ ਲਈ ਆਰਡਰ ਵੀ',en:'Laddoo, jalebi, gulab jamun — wedding orders too',es:'Laddoo, jalebi, gulab jamun — también pedidos para bodas'},
+   desc:{pa:'ਤਾਜ਼ੀ ਬਣੀ ਮਠਿਆਈ, ਬਰਫ਼ੀ ਤੇ ਡੱਬੇ — ਤਿਉਹਾਰਾਂ ਤੇ ਖ਼ੁਸ਼ੀਆਂ ਲਈ।',en:'Freshly made sweets, barfi and gift boxes — for festivals and celebrations.',es:'Dulces recién hechos, barfi y cajas — para fiestas y celebraciones.'}}
 ];
 function adText(v){ return (v && typeof v==='object') ? (v[lang]||v.pa||'') : (v||''); }
 function adKind(k){ return AD_KINDS[k]||AD_KINDS.other; }
@@ -1111,20 +1118,21 @@ function renderBiz(anim){
   $('bizMail').href='mailto:ba.lly@hotmail.es?subject='+encodeURIComponent(s.bizMailSub);
   var src=ADS.length ? ADS : SAMPLE_ADS;
   var kinds=Object.keys(AD_KINDS).filter(function(k){ return src.some(function(a){return a.cat===k}); });
-  $('bizChips').innerHTML = src.length>1 ? ['all'].concat(kinds).map(function(k){
+  $('bizChips').innerHTML = kinds.length>1 ? ['all'].concat(kinds).map(function(k){
     var c=k==='all'?'#0B1E4A':adKind(k).c, lab=k==='all'?s.bizAll:adKind(k)[lang];
     return '<button type="button" class="biz-chip" data-adf="'+k+'" aria-pressed="'+(adFilter===k)+'" style="--c:'+c+'">'+esc(lab)+'</button>';
   }).join('') : '';
   if(!list.length){ $('bizStage').innerHTML = src.length ? '<p style="text-align:center;color:var(--muted)">'+esc(s.bizEmpty)+'</p>' : ''; return; }
   if(adI>=list.length) adI=0;
-  var a=list[adI], k=adKind(a.cat), ph=safePhoto(a.photo) || (a.sample && /^demo-[a-z]+\.svg$/.test(a.img||'') ? a.img : ''), d=String(a.phone||'').replace(/[^\d]/g,'');
+  var a=list[adI], k=adKind(a.cat), ph=safePhoto(a.photo), demoImg=a.sample && /^demo-[a-z0-9]+\.(svg|jpg)$/.test(a.file||'') && /^demo-[a-z]+\.svg$/.test(a.img||''), d=String(a.phone||'').replace(/[^\d]/g,'');
   var card='<article class="ad'+(a.featured?' feat':'')+(anim?' anim':'')+'" style="--c:'+k.c+'">'+
-    '<div class="ad-pic">'+(ph?'<img src="'+ph+'" alt="'+esc(adText(a.name))+'">':ICON.shop)+
+    '<div class="ad-pic">'+(ph?'<img src="'+ph+'" alt="'+esc(adText(a.name))+'">':demoImg?'<img src="'+a.file+'" data-fb="'+a.img+'" alt="'+esc(adText(a.name))+'" onerror="this.onerror=null;this.src=this.dataset.fb">':ICON.shop)+
       (adText(a.offer)?'<span class="ad-offer">'+esc(adText(a.offer))+'</span>':'')+
       '<span class="ad-cat">'+esc(k[lang])+'</span>'+(a.featured?'<span class="ad-star">'+ICON.star+esc(s.adFeatured)+'</span>':'')+'</div>'+
     '<div class="ad-body"><h3>'+esc(adText(a.name))+'</h3>'+
-      '<div class="ad-meta" style="--ink2:'+k.ink+'"><span style="color:'+k.ink+'">'+ICON.pin+esc(a.city)+'</span>'+(a.hours?'<span style="color:'+k.ink+'">'+ICON.clock+esc(a.hours)+'</span>':'')+'</div>'+
+      '<div class="ad-meta" style="--ink2:'+k.ink+'">'+(a.city?'<span style="color:'+k.ink+'">'+ICON.pin+esc(a.city)+'</span>':'')+(a.hours?'<span style="color:'+k.ink+'">'+ICON.clock+esc(a.hours)+'</span>':'')+'</div>'+
       (a.desc?'<p>'+esc(adText(a.desc))+'</p>':'')+
+      (a.menu?'<div class="ad-menu">'+(a.menu[lang]||a.menu.pa).map(function(m){ return '<span>'+esc(m)+'</span>'; }).join('')+'</div>':'')+
       (a.sample?'<div class="ad-btns"><a class="ad-wa" href="#biz" data-demoad>'+ICON.wa+esc(s.contact)+'</a><a class="ad-tel" href="#biz" data-demoad>'+ICON.tel+esc(s.adCall)+'</a></div>':'')+
       (d?'<div class="ad-btns"><a class="ad-wa" href="https://wa.me/'+d+'" target="_blank" rel="noopener">'+ICON.wa+esc(s.contact)+'</a><a class="ad-tel" href="tel:+'+d+'">'+ICON.tel+esc(s.adCall)+'</a></div>':'')+
       (a.sample?'<p class="ad-note">'+esc(s.sampleNote)+'</p>':'')+
@@ -1199,7 +1207,7 @@ $('adForm').addEventListener('submit',function(e){
   var ph=$('aPhone').value.trim(), pd=ph.replace(/[^0-9]/g,'');
   var a={ cat:$('aCat').value, name:$('aName').value.trim(), offer:$('aOffer').value.trim(), city:$('aCity').value.trim(), desc:$('aDesc').value.trim(),
           hours:$('aHours').value.trim(), phone:ph, photo:adPhotoData, featured:$('aFeat').checked, at:Date.now() };
-  if(!a.name || !a.city || pd.length<6 || pd.length>15){ adErr(S[lang].adNeed); return; }
+  if(!a.name || pd.length<6 || pd.length>15){ adErr(S[lang].adNeed); return; }
   $('adSave').disabled=true;
   db.collection('ads').add(a).then(bumpAds).then(function(){ $('adDlg').close(); toast(S[lang].adSaved); adFilter='all'; adI=0; })
     .catch(function(err){ adErr(S[lang].postFail+((err&&err.code)||'error')); })
