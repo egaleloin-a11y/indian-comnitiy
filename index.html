@@ -191,6 +191,44 @@ details.ins-more .ins-box{border-width:1px;border-color:#E7CBA9;background:#fff}
 .rep-clear{height:30px;padding:0 10px;border-radius:8px;border:1px solid #FCA5A5;background:#fff;color:#991B1B;font-size:12px;font-weight:600}
 .post.flagged{outline:3px solid #FCA5A5}
 
+/* ---------- BUSINESS ADS ---------- */
+.biz{padding-top:8px;padding-bottom:28px}
+.biz-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.biz-head h2{font-size:34px;margin:0}
+.biz-head p{margin:2px 0 0;color:var(--muted)}
+.biz-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.biz-chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--c);background:#fff;color:var(--ink2);font-weight:700;font-size:15px}
+.biz-chip[aria-pressed="true"]{background:var(--c);color:#fff}
+.biz-stage{max-width:640px;margin:0 auto}
+.ad{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(11,30,74,.15);border:1px solid #EAD9C2}
+.ad.feat{border:3px solid var(--c)}
+.ad-pic{position:relative;height:300px;background:var(--c);display:flex;align-items:center;justify-content:center;color:#fff}
+.ad-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad-cat{position:absolute;top:14px;left:14px;padding:6px 13px;border-radius:999px;background:var(--c);color:#fff;font-size:14px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ad-star{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#FFE9A8;color:#5B3A00;font-size:14px;font-weight:700}
+.ad-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.ad-body h3{margin:0;font-family:'Baloo Paaji 2',sans-serif;font-size:26px;line-height:1.2}
+.ad-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;font-weight:600;color:var(--ink2)}
+.ad-meta span{display:flex;align-items:center;gap:5px}
+.ad-body p{margin:0;font-size:16px;line-height:1.55;color:#4A3A2C}
+.ad-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.ad-btns a{flex:1;min-width:130px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none}
+.ad-wa{background:#15803D;color:#fff}
+.ad-tel{border:2px solid #0B1E4A;color:#0B1E4A}
+.biz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.biz-dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.biz-dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:#D9C4A8}
+.biz-dots button[aria-current="true"]{width:26px;background:var(--c)}
+.biz-promo{margin-top:18px;padding:20px;border-radius:18px;background:#0B1E4A;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.biz-promo h3{margin:0 0 4px;font-family:'Baloo Paaji 2',sans-serif;font-size:22px;color:#FFE9A8}
+.biz-promo p{margin:0;color:#E6EAF5;font-size:15px;max-width:520px}
+.biz-promo a{height:48px;padding:0 22px;border-radius:12px;background:#FF9933;color:#2B1D12;display:flex;align-items:center;font-weight:700;text-decoration:none}
+.ad-admin{display:flex;justify-content:flex-end;margin-top:8px}
+@keyframes adIn{from{opacity:.25;transform:translateX(24px)}to{opacity:1;transform:none}}
+.ad.anim{animation:adIn .45s ease-out}
+@media (prefers-reduced-motion: reduce){.ad.anim{animation:none}}
+@media (max-width:600px){.ad-pic{height:240px}.biz-head h2{font-size:28px}}
+
 /* ---------- PRIVATE CONTACT ---------- */
 .lead-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:10px;border:0;background:#0B1E4A;color:#fff;font-size:14px;font-weight:700}
 .lead-btn[disabled]{background:#94A3B8;cursor:default}
@@ -434,6 +472,19 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
     <div class="slider" id="slider" tabindex="0"></div>
   </section>
 
+  <section class="wrap biz" id="biz" aria-roledescription="carousel">
+    <div class="biz-head">
+      <div><h2 class="display" data-i18n="bizH"></h2><p data-i18n="bizP"></p></div>
+      <button type="button" class="btn btn-primary" id="adAddBtn" style="display:none" data-i18n="adAdd"></button>
+    </div>
+    <div class="biz-chips" id="bizChips" role="group"></div>
+    <div class="biz-stage" id="bizStage" aria-live="polite"></div>
+    <div class="biz-promo">
+      <div><h3 data-i18n="bizPromoH"></h3><p data-i18n="bizPromoP"></p></div>
+      <a id="bizMail" href="mailto:ba.lly@hotmail.es" data-i18n="bizPromoBtn"></a>
+    </div>
+  </section>
+
   <section class="wrap mine" id="mine" style="display:none" aria-live="polite">
     <h2 class="display" data-i18n="mineH"></h2>
     <p data-i18n="mineP"></p>
@@ -510,7 +561,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
   </div>
   <div class="wrap">
     <span>© <span data-i18n="brand"></span></span>
-    <span><span data-i18n="foot"></span> · v26</span>
+    <span><span data-i18n="foot"></span> · v27</span>
   </div>
 </footer>
 
@@ -536,6 +587,28 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
     <div class="dlg-actions">
       <button type="button" class="btn btn-ghost" id="cancelPost" data-i18n="cancel"></button>
       <button type="submit" class="btn btn-primary" data-i18n="send"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="adDlg" aria-labelledby="adTitle">
+  <form class="dlg" id="adForm" method="dialog">
+    <h2 class="display" id="adTitle" data-i18n="adAdd"></h2>
+    <p class="hint" data-i18n="adFormP"></p>
+    <div class="fgrid">
+      <div class="field"><label for="aCat" data-i18n="fCat"></label><select id="aCat"></select></div>
+      <div class="field"><label for="aCity" data-i18n="city"></label><input id="aCity" type="text" required maxlength="60"></div>
+      <div class="field full"><label for="aName" data-i18n="adName"></label><input id="aName" type="text" required maxlength="60"></div>
+      <div class="field full"><label for="aDesc" data-i18n="adDesc"></label><textarea id="aDesc" rows="3" maxlength="300"></textarea></div>
+      <div class="field"><label for="aHours" data-i18n="adHours"></label><input id="aHours" type="text" maxlength="40" placeholder="9:00–21:00"></div>
+      <div class="field"><label for="aPhone" data-i18n="fPhone"></label><input id="aPhone" type="tel" inputmode="tel" maxlength="20" placeholder="+34 600 000 000" required></div>
+      <div class="field full"><label for="aPhoto" data-i18n="adPhoto"></label><input id="aPhoto" type="file" accept="image/*" style="padding-top:10px"><img id="aPrev" alt="" style="display:none;margin-top:8px;width:100%;max-height:220px;object-fit:cover;border-radius:12px"></div>
+      <div class="field full"><label style="display:flex;align-items:center;gap:10px;min-height:44px"><input id="aFeat" type="checkbox" style="width:22px;height:22px"> <span data-i18n="adFeat"></span></label></div>
+    </div>
+    <p id="adErr" role="alert" style="display:none;margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#FEE2E2;color:#991B1B;font-weight:600;font-size:15px;line-height:1.5"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-ghost" id="adCancel" data-i18n="cancel"></button>
+      <button type="submit" class="btn btn-primary" id="adSave" data-i18n="adSave"></button>
     </div>
   </form>
 </dialog>
@@ -677,7 +750,9 @@ document.getElementById('finial').innerHTML = khandaSVG('#F3D27A');
 
 /* ================= TEXT ================= */
 var S = {
-  pa:{ ctH:'ਸੰਪਰਕ', ctP:'ਪੋਸਟ ਹਟਵਾਉਣੀ ਹੋਵੇ, ਕੋਈ ਸ਼ਿਕਾਇਤ ਹੋਵੇ ਜਾਂ ਪ੍ਰਬੰਧਕਾਂ ਨਾਲ ਕੋਈ ਗੱਲ ਕਰਨੀ ਹੋਵੇ, ਤਾਂ ਇਸ ਈਮੇਲ ਉੱਤੇ ਲਿਖੋ (ਪੋਸਟ ਦਾ ਸਿਰਲੇਖ ਅਤੇ ਸ਼ਹਿਰ ਜ਼ਰੂਰ ਲਿਖੋ):', pvH:'ਪ੍ਰਾਈਵੇਸੀ — ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ', pvP:'ਇਹ ਸਾਈਟ ਸਿਰਫ਼ ਉਹੀ ਰੱਖਦੀ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪ ਪੋਸਟ ਵਿੱਚ ਲਿਖਦੇ ਹੋ (ਸਿਰਲੇਖ, ਸ਼ਹਿਰ, ਵੇਰਵਾ, ਨੰਬਰ)। ਜੇ ਤੁਸੀਂ ਨੰਬਰ ਦਿਖਾਉਂਦੇ ਹੋ ਤਾਂ ਉਹ ਸਭ ਨੂੰ ਦਿਸਦਾ ਹੈ; ਲੁਕੇ ਨੰਬਰ ਵਾਲੀ ਪੋਸਟ ਉੱਤੇ ਛੱਡਿਆ ਨੰਬਰ ਸਿਰਫ਼ ਪੋਸਟ ਵਾਲੇ ਅਤੇ ਪ੍ਰਬੰਧਕ ਨੂੰ ਦਿਸਦਾ ਹੈ। ਜਾਣਕਾਰੀ Google Firebase ਉੱਤੇ ਰੱਖੀ ਜਾਂਦੀ ਹੈ। ਨਾ ਕੋਈ ਜਾਣਕਾਰੀ ਵੇਚੀ ਜਾਂਦੀ ਹੈ, ਨਾ ਇਸ਼ਤਿਹਾਰਾਂ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਆਪਣੀ ਪੋਸਟ ਜਾਂ ਨੰਬਰ ਹਟਵਾਉਣ ਲਈ ਉੱਪਰਲੀ ਈਮੇਲ ਉੱਤੇ ਲਿਖੋ।',
+  pa:{ bizH:'ਸਾਡੇ ਕਾਰੋਬਾਰ', bizP:'ਸਪੇਨ ਵਿੱਚ ਪੰਜਾਬੀ ਦੁਕਾਨਾਂ, ਰੈਸਟੋਰੈਂਟ ਤੇ ਸੇਵਾਵਾਂ — ਸਿੱਧਾ ਵਟਸਐਪ ਕਰੋ', bizAll:'ਸਾਰੇ', bizEmpty:'ਇਸ ਕਿਸਮ ਦੀ ਹਾਲੇ ਕੋਈ ਐਡ ਨਹੀਂ।', bizPromoH:'ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ ਲਗਵਾਓ — ਬਿਲਕੁਲ ਮੁਫ਼ਤ', bizPromoP:'ਐਡ ਦਾ ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲੱਗਦਾ। ਦੁਕਾਨ, ਰੈਸਟੋਰੈਂਟ ਜਾਂ ਕੋਈ ਵੀ ਸੇਵਾ — ਫ਼ੋਟੋ, ਨਾਮ, ਸ਼ਹਿਰ ਤੇ ਨੰਬਰ ਭੇਜੋ, ਅਸੀਂ ਤੁਹਾਡੀ ਐਡ ਮੁਫ਼ਤ ਲਗਾ ਦੇਵਾਂਗੇ।', bizPromoBtn:'ਸੰਪਰਕ ਕਰੋ', bizMailSub:'ਮੇਰੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ', adFeatured:'ਖ਼ਾਸ', adCall:'ਫ਼ੋਨ ਕਰੋ', adPrev:'ਪਿਛਲੀ ਐਡ', adNext:'ਅਗਲੀ ਐਡ',
+    adAdd:'+ ਨਵੀਂ ਐਡ', adFormP:'ਸਿਰਫ਼ ਐਡਮਿਨ ਲਈ। ਫ਼ੋਟੋ ਆਪੇ ਛੋਟੀ ਕਰ ਦਿੱਤੀ ਜਾਵੇਗੀ।', adName:'ਕਾਰੋਬਾਰ ਦਾ ਨਾਮ', adDesc:'ਛੋਟਾ ਵੇਰਵਾ', adHours:'ਖੁੱਲ੍ਹਣ ਦਾ ਸਮਾਂ', adPhoto:'ਫ਼ੋਟੋ', adFeat:'⭐ ਖ਼ਾਸ ਐਡ (ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਦਿਸੇ)', adSave:'ਐਡ ਪਾਓ', adSaved:'ਐਡ ਪਾ ਦਿੱਤੀ', adBig:'ਫ਼ੋਟੋ ਬਹੁਤ ਵੱਡੀ ਹੈ, ਕੋਈ ਹੋਰ ਫ਼ੋਟੋ ਚੁਣੋ', adNeed:'ਨਾਮ, ਸ਼ਹਿਰ ਅਤੇ ਸਹੀ ਨੰਬਰ ਜ਼ਰੂਰੀ ਹਨ',
+    ctH:'ਸੰਪਰਕ', ctP:'ਪੋਸਟ ਹਟਵਾਉਣੀ ਹੋਵੇ, ਕੋਈ ਸ਼ਿਕਾਇਤ ਹੋਵੇ ਜਾਂ ਪ੍ਰਬੰਧਕਾਂ ਨਾਲ ਕੋਈ ਗੱਲ ਕਰਨੀ ਹੋਵੇ, ਤਾਂ ਇਸ ਈਮੇਲ ਉੱਤੇ ਲਿਖੋ (ਪੋਸਟ ਦਾ ਸਿਰਲੇਖ ਅਤੇ ਸ਼ਹਿਰ ਜ਼ਰੂਰ ਲਿਖੋ):', pvH:'ਪ੍ਰਾਈਵੇਸੀ — ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ', pvP:'ਇਹ ਸਾਈਟ ਸਿਰਫ਼ ਉਹੀ ਰੱਖਦੀ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪ ਪੋਸਟ ਵਿੱਚ ਲਿਖਦੇ ਹੋ (ਸਿਰਲੇਖ, ਸ਼ਹਿਰ, ਵੇਰਵਾ, ਨੰਬਰ)। ਜੇ ਤੁਸੀਂ ਨੰਬਰ ਦਿਖਾਉਂਦੇ ਹੋ ਤਾਂ ਉਹ ਸਭ ਨੂੰ ਦਿਸਦਾ ਹੈ; ਲੁਕੇ ਨੰਬਰ ਵਾਲੀ ਪੋਸਟ ਉੱਤੇ ਛੱਡਿਆ ਨੰਬਰ ਸਿਰਫ਼ ਪੋਸਟ ਵਾਲੇ ਅਤੇ ਪ੍ਰਬੰਧਕ ਨੂੰ ਦਿਸਦਾ ਹੈ। ਜਾਣਕਾਰੀ Google Firebase ਉੱਤੇ ਰੱਖੀ ਜਾਂਦੀ ਹੈ। ਨਾ ਕੋਈ ਜਾਣਕਾਰੀ ਵੇਚੀ ਜਾਂਦੀ ਹੈ, ਨਾ ਇਸ਼ਤਿਹਾਰਾਂ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਆਪਣੀ ਪੋਸਟ ਜਾਂ ਨੰਬਰ ਹਟਵਾਉਣ ਲਈ ਉੱਪਰਲੀ ਈਮੇਲ ਉੱਤੇ ਲਿਖੋ।',
     fContact:'ਲੋਕ ਤੁਹਾਡੇ ਨਾਲ ਕਿਵੇਂ ਸੰਪਰਕ ਕਰਨ?', cShow:'ਮੇਰਾ ਨੰਬਰ ਦਿਖਾਓ', cHide:'ਨੰਬਰ ਲੁਕਾਓ', cHintShow:'ਤੁਹਾਡਾ ਨੰਬਰ ਪੋਸਟ ਉੱਤੇ ਸਭ ਨੂੰ ਦਿਸੇਗਾ ਅਤੇ ਲੋਕ ਸਿੱਧਾ ਵਟਸਐਪ ਕਰ ਸਕਣਗੇ।', cHintHide:'ਤੁਹਾਡਾ ਨੰਬਰ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿਸੇਗਾ। ਦਿਲਚਸਪੀ ਵਾਲੇ ਲੋਕ ਆਪਣਾ ਨੰਬਰ ਛੱਡਣਗੇ, ਜੋ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ "ਮੇਰੀਆਂ ਪੋਸਟਾਂ" ਵਿੱਚ ਦਿਸੇਗਾ — ਇਸੇ ਫ਼ੋਨ ਉੱਤੇ।',
     leadBtn:'ਆਪਣਾ ਨੰਬਰ ਛੱਡੋ', leadDone:'ਨੰਬਰ ਛੱਡ ਦਿੱਤਾ', leadH:'ਆਪਣਾ ਨੰਬਰ ਛੱਡੋ', leadP:'ਪੋਸਟ ਪਾਉਣ ਵਾਲੇ ਨੇ ਆਪਣਾ ਨੰਬਰ ਲੁਕਾਇਆ ਹੈ। ਆਪਣਾ ਫ਼ੋਨ / ਵਟਸਐਪ ਨੰਬਰ ਛੱਡੋ — ਇਹ ਸਿਰਫ਼ ਉਸਨੂੰ ਦਿਸੇਗਾ, ਹੋਰ ਕਿਸੇ ਨੂੰ ਨਹੀਂ। ਉਹ ਤੁਹਾਨੂੰ ਆਪ ਸੰਪਰਕ ਕਰੇਗਾ।', leadSend:'ਨੰਬਰ ਭੇਜੋ', leadOk:'ਨੰਬਰ ਭੇਜ ਦਿੱਤਾ — ਪੋਸਟ ਵਾਲਾ ਤੁਹਾਨੂੰ ਸੰਪਰਕ ਕਰੇਗਾ',
     mineH:'ਮੇਰੀਆਂ ਪੋਸਟਾਂ', mineP:'ਇਹ ਹਿੱਸਾ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਸਦਾ ਹੈ। ਜਿਨ੍ਹਾਂ ਲੋਕਾਂ ਨੇ ਤੁਹਾਡੀ ਪੋਸਟ ਉੱਤੇ ਆਪਣਾ ਨੰਬਰ ਛੱਡਿਆ, ਉਹ ਇੱਥੇ ਹਨ।', mineNoLeads:'ਹਾਲੇ ਕਿਸੇ ਨੇ ਨੰਬਰ ਨਹੀਂ ਛੱਡਿਆ।', mineLeads:'ਨੰਬਰ ਛੱਡੇ', yourPost:'ਤੁਹਾਡੀ ਪੋਸਟ', hiddenNum:'ਨੰਬਰ ਲੁਕਿਆ', anonFail:'ਪੋਸਟ ਨਹੀਂ ਪਈ: Firebase ਵਿੱਚ "Anónimo" ਲੌਗ ਇਨ ਚਾਲੂ ਨਹੀਂ ਹੈ।', leadDel:'ਹਟਾਓ',
@@ -697,7 +772,9 @@ var S = {
     formH:'ਨਵੀਂ ਪੋਸਟ ਪਾਓ', formP:'ਮੁਫ਼ਤ। ਦਿਨ ਵਿੱਚ 1 ਪੋਸਟ, ਲਿੰਕ ਨਹੀਂ ਪਾਉਣੇ।', fCat:'ਖਾਨਾ', fTitle:'ਸਿਰਲੇਖ', fBody:'ਪੂਰੀ ਗੱਲ ਲਿਖੋ', fPhone:'ਫ਼ੋਨ / ਵਟਸਐਪ', cancel:'ਰੱਦ ਕਰੋ', send:'ਪੋਸਟ ਕਰੋ',
     saved:'ਪੋਸਟ ਪੈ ਗਈ! (ਹਾਲੇ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ/ਕੰਪਿਊਟਰ ਉੱਤੇ ਦਿਸੇਗੀ)', savedAll:'ਪੋਸਟ ਪੈ ਗਈ! ਹੁਣ ਸਾਰਿਆਂ ਨੂੰ ਦਿਸੇਗੀ', demo:'ਇਹ ਨਮੂਨਾ ਪੋਸਟ ਹੈ', soon:'ਲੌਗ ਇਨ ਅਸਲ ਵੈੱਬਸਾਈਟ ਵਿੱਚ ਆਵੇਗਾ', none:'ਹਾਲੇ ਇੱਥੇ ਕੋਈ ਪੋਸਟ ਨਹੀਂ — ਪਹਿਲੀ ਪੋਸਟ ਤੁਸੀਂ ਪਾਓ!', now:'ਹੁਣੇ',
     when:['ਅੱਜ','ਕੱਲ੍ਹ','2 ਦਿਨ ਪਹਿਲਾਂ'], cityPh:'[ਸ਼ਹਿਰ]' },
-  en:{ ctH:'Contact', ctP:'To remove a post, report a problem or talk to the admins, write to this email (please include the post title and city):', pvH:'Privacy — your data', pvP:'This site only stores what you write in a post yourself (title, city, details, number). If you show your number, everyone can see it; a number left on a hidden-number post is visible only to the poster and the admin. Data is stored on Google Firebase. Nothing is sold or used for advertising. To have your post or number removed, write to the email above.',
+  en:{ bizH:'Our businesses', bizP:'Punjabi shops, restaurants and services in Spain — WhatsApp them directly', bizAll:'All', bizEmpty:'No ads of this kind yet.', bizPromoH:'Advertise your business — completely free', bizPromoP:'Ads cost nothing. Shop, restaurant or any service — send a photo, name, city and number and we will put up your ad for free.', bizPromoBtn:'Contact us', bizMailSub:'Ad for my business', adFeatured:'Featured', adCall:'Call', adPrev:'Previous ad', adNext:'Next ad',
+    adAdd:'+ New ad', adFormP:'Admin only. The photo is made smaller automatically.', adName:'Business name', adDesc:'Short description', adHours:'Opening hours', adPhoto:'Photo', adFeat:'⭐ Featured ad (shown first)', adSave:'Add ad', adSaved:'Ad added', adBig:'Photo too large, choose another', adNeed:'Name, city and a valid number are required',
+    ctH:'Contact', ctP:'To remove a post, report a problem or talk to the admins, write to this email (please include the post title and city):', pvH:'Privacy — your data', pvP:'This site only stores what you write in a post yourself (title, city, details, number). If you show your number, everyone can see it; a number left on a hidden-number post is visible only to the poster and the admin. Data is stored on Google Firebase. Nothing is sold or used for advertising. To have your post or number removed, write to the email above.',
     fContact:'How should people contact you?', cShow:'Show my number', cHide:'Hide my number', cHintShow:'Your number will be visible on the post and people can WhatsApp you directly.', cHintHide:'Nobody will see your number. Interested people leave their own number, which only you see under "My posts" — on this same phone.',
     leadBtn:'Leave your number', leadDone:'Number sent', leadH:'Leave your number', leadP:'The poster has hidden their number. Leave your phone / WhatsApp number — only they will see it, nobody else. They will contact you.', leadSend:'Send number', leadOk:'Number sent — the poster will contact you',
     mineH:'My posts', mineP:'Only you can see this section. People who left their number on your posts are listed here.', mineNoLeads:'Nobody has left a number yet.', mineLeads:'numbers left', yourPost:'Your post', hiddenNum:'Number hidden', anonFail:'Post failed: "Anonymous" sign-in is not enabled in Firebase.', leadDel:'Remove',
@@ -717,7 +794,9 @@ var S = {
     formH:'Create a post', formP:'Free. 1 post per day, no links.', fCat:'Section', fTitle:'Title', fBody:'Write the details', fPhone:'Phone / WhatsApp', cancel:'Cancel', send:'Post',
     saved:'Posted! (For now it only shows on this device)', savedAll:'Posted! Everyone can see it now', demo:'This is a sample post', soon:'Log in comes in the real website', none:'No posts here yet — be the first to post!', now:'Just now',
     when:['Today','Yesterday','2 days ago'], cityPh:'[City]' },
-  es:{ ctH:'Contacto', ctP:'Para eliminar un anuncio, avisar de un problema o hablar con la administración, escribe a este correo (indica el título y la ciudad del anuncio):', pvH:'Privacidad — tus datos', pvP:'Este sitio solo guarda lo que tú escribes en un anuncio (título, ciudad, detalles, número). Si muestras tu número, todos pueden verlo; un número dejado en un anuncio con número oculto solo lo ven quien publicó y la administración. Los datos se guardan en Google Firebase. No se venden ni se usan para publicidad. Para eliminar tu anuncio o tu número (derecho de supresión, RGPD), escribe al correo de arriba.',
+  es:{ bizH:'Nuestros negocios', bizP:'Tiendas, restaurantes y servicios punyabíes en España — escríbeles por WhatsApp', bizAll:'Todos', bizEmpty:'Aún no hay anuncios de este tipo.', bizPromoH:'Anuncia tu negocio — totalmente gratis', bizPromoP:'Los anuncios no cuestan nada. Tienda, restaurante o cualquier servicio — envía foto, nombre, ciudad y teléfono y publicaremos tu anuncio gratis.', bizPromoBtn:'Contactar', bizMailSub:'Anuncio para mi negocio', adFeatured:'Destacado', adCall:'Llamar', adPrev:'Anuncio anterior', adNext:'Anuncio siguiente',
+    adAdd:'+ Nuevo anuncio', adFormP:'Solo administración. La foto se reduce automáticamente.', adName:'Nombre del negocio', adDesc:'Descripción corta', adHours:'Horario', adPhoto:'Foto', adFeat:'⭐ Anuncio destacado (sale primero)', adSave:'Añadir anuncio', adSaved:'Anuncio añadido', adBig:'Foto demasiado grande, elige otra', adNeed:'Nombre, ciudad y un teléfono válido son obligatorios',
+    ctH:'Contacto', ctP:'Para eliminar un anuncio, avisar de un problema o hablar con la administración, escribe a este correo (indica el título y la ciudad del anuncio):', pvH:'Privacidad — tus datos', pvP:'Este sitio solo guarda lo que tú escribes en un anuncio (título, ciudad, detalles, número). Si muestras tu número, todos pueden verlo; un número dejado en un anuncio con número oculto solo lo ven quien publicó y la administración. Los datos se guardan en Google Firebase. No se venden ni se usan para publicidad. Para eliminar tu anuncio o tu número (derecho de supresión, RGPD), escribe al correo de arriba.',
     fContact:'¿Cómo quieres que te contacten?', cShow:'Mostrar mi número', cHide:'Ocultar mi número', cHintShow:'Tu número se verá en el anuncio y la gente podrá escribirte por WhatsApp.', cHintHide:'Nadie verá tu número. Los interesados dejarán el suyo, que solo verás tú en "Mis anuncios" — en este mismo móvil.',
     leadBtn:'Deja tu número', leadDone:'Número enviado', leadH:'Deja tu número', leadP:'Quien publicó ha ocultado su número. Deja tu teléfono / WhatsApp — solo lo verá esa persona, nadie más. Te contactará.', leadSend:'Enviar número', leadOk:'Número enviado — te contactarán',
     mineH:'Mis anuncios', mineP:'Solo tú ves esta sección. Aquí están las personas que dejaron su número en tus anuncios.', mineNoLeads:'Aún nadie ha dejado su número.', mineLeads:'números', yourPost:'Tu anuncio', hiddenNum:'Número oculto', anonFail:'No se publicó: el acceso "Anónimo" no está activado en Firebase.', leadDel:'Quitar',
@@ -895,7 +974,7 @@ function renderSlider(){
   var copy = html.replace(/<article /g,'<article aria-hidden="true" ').replace(/<a /g,'<a tabindex="-1" ').replace(/<button /g,'<button tabindex="-1" ');
   $('slider').innerHTML = html + copy;
 }
-function renderAll(){if(window.__adm){renderMine(); if($('postDlg')) $('contactHint').textContent = contactMode==='hide' ? S[lang].cHintHide : S[lang].cHintShow;} renderConn();renderStatic();renderList();renderSlider();renderRadio();renderLike();renderStars();renderReviews();if(window.__adm)renderAdmin()}
+function renderAll(){if(window.__adm){renderMine(); if($('postDlg')) $('contactHint').textContent = contactMode==='hide' ? S[lang].cHintHide : S[lang].cHintShow;} renderConn();renderStatic();renderList();renderSlider();renderRadio();renderLike();renderStars();renderReviews();if(window.__adm){renderAdmin();renderBiz();}}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',function(e){
@@ -954,6 +1033,10 @@ document.addEventListener('click',function(e){
       .then(function(){ toast(S[lang].deleted); clearReports(id,true); }).catch(function(){ toast('Error'); });
     return;
   }
+  if(FB && db && isAdmin && kind==='ad'){
+    db.collection('ads').doc(id).delete().then(bumpAds).then(function(){ toast(S[lang].deleted); adI=0; }).catch(function(){ toast('Error'); });
+    return;
+  }
   if(FB && db && isAdmin){
     db.collection(kind==='post'?'posts':'reviews').doc(id).delete()
       .then(function(){toast(S[lang].deleted); if(kind==='post') clearReports(id,true);}).catch(function(){toast('Error')});
@@ -985,6 +1068,126 @@ $('leadForm').addEventListener('submit',function(e){
   db.collection('posts').doc(id).collection('leads').add({phone:ph, at:Date.now()})
     .then(function(){ myLeadsLeft[id]=1; store.set('sb_leads',myLeadsLeft); $('leadDlg').close(); toast(S[lang].leadOk); renderList(); renderSlider(); })
     .catch(function(err){ leadErr(S[lang].postFail+((err&&err.code)||'error')); });
+});
+
+/* ---------- BUSINESS ADS (only the admin adds or removes; photos cached on the device) ---------- */
+var AD_KINDS={
+  food:{c:'#EA580C',ink:'#9A3412',pa:'ਰੈਸਟੋਰੈਂਟ',en:'Restaurants',es:'Restaurantes'},
+  shop:{c:'#15803D',ink:'#14532D',pa:'ਦੁਕਾਨਾਂ',en:'Shops',es:'Tiendas'},
+  beauty:{c:'#7C3AED',ink:'#4C1D95',pa:'ਨਾਈ ਤੇ ਸੁੰਦਰਤਾ',en:'Barber & beauty',es:'Peluquería y belleza'},
+  docs:{c:'#0369A1',ink:'#0C4A6E',pa:'ਕਾਗਜ਼ਾਤ ਤੇ ਸੇਵਾਵਾਂ',en:'Paperwork & services',es:'Gestoría y servicios'},
+  other:{c:'#B45309',ink:'#78350F',pa:'ਹੋਰ',en:'Other',es:'Otros'}
+};
+var ADS=[], adI=0, adFilter='all', adTimer=null, adPhotoData='', adMq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+(function(){ var c=store.get('sb_ads_cache',null); if(c && c.list) ADS=c.list; })();
+var ICON={
+  pin:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg>',
+  tel:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  star:'<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  shop:'<svg viewBox="0 0 64 64" width="110" height="110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 24l4-12h36l4 12"/><path d="M10 24h44v6a7 7 0 0 1-14 0 7 7 0 0 1-14 0 7 7 0 0 1-16 0z"/><path d="M14 36v18h36V36"/><path d="M27 54V42h10v12"/></svg>'
+};
+function adKind(k){ return AD_KINDS[k]||AD_KINDS.other; }
+function adList(){
+  var l=ADS.filter(function(a){ return adFilter==='all' || a.cat===adFilter; });
+  return l.sort(function(a,b){ return (b.featured?1:0)-(a.featured?1:0) || (b.at||0)-(a.at||0); });
+}
+function safePhoto(p){ return (typeof p==='string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p)) ? p : ''; }
+function renderBiz(anim){
+  var s=S[lang], list=adList();
+  $('adAddBtn').style.display = isAdmin ? '' : 'none';
+  $('bizMail').href='mailto:ba.lly@hotmail.es?subject='+encodeURIComponent(s.bizMailSub);
+  var kinds=Object.keys(AD_KINDS).filter(function(k){ return ADS.some(function(a){return a.cat===k}); });
+  $('bizChips').innerHTML = ADS.length>1 ? ['all'].concat(kinds).map(function(k){
+    var c=k==='all'?'#0B1E4A':adKind(k).c, lab=k==='all'?s.bizAll:adKind(k)[lang];
+    return '<button type="button" class="biz-chip" data-adf="'+k+'" aria-pressed="'+(adFilter===k)+'" style="--c:'+c+'">'+esc(lab)+'</button>';
+  }).join('') : '';
+  if(!list.length){ $('bizStage').innerHTML = ADS.length ? '<p style="text-align:center;color:var(--muted)">'+esc(s.bizEmpty)+'</p>' : ''; return; }
+  if(adI>=list.length) adI=0;
+  var a=list[adI], k=adKind(a.cat), ph=safePhoto(a.photo), d=String(a.phone||'').replace(/[^\d]/g,'');
+  var card='<article class="ad'+(a.featured?' feat':'')+(anim?' anim':'')+'" style="--c:'+k.c+'">'+
+    '<div class="ad-pic">'+(ph?'<img src="'+ph+'" alt="'+esc(a.name)+'">':ICON.shop)+
+      '<span class="ad-cat">'+esc(k[lang])+'</span>'+(a.featured?'<span class="ad-star">'+ICON.star+esc(s.adFeatured)+'</span>':'')+'</div>'+
+    '<div class="ad-body"><h3>'+esc(a.name)+'</h3>'+
+      '<div class="ad-meta" style="--ink2:'+k.ink+'"><span style="color:'+k.ink+'">'+ICON.pin+esc(a.city)+'</span>'+(a.hours?'<span style="color:'+k.ink+'">'+ICON.clock+esc(a.hours)+'</span>':'')+'</div>'+
+      (a.desc?'<p>'+esc(a.desc)+'</p>':'')+
+      (d?'<div class="ad-btns"><a class="ad-wa" href="https://wa.me/'+d+'" target="_blank" rel="noopener">'+ICON.wa+esc(s.contact)+'</a><a class="ad-tel" href="tel:+'+d+'">'+ICON.tel+esc(s.adCall)+'</a></div>':'')+
+      (isAdmin?'<div class="ad-admin">'+delBtn('ad',a.id)+'</div>':'')+
+    '</div></article>';
+  var nav = list.length>1 ? '<div class="biz-nav"><button type="button" class="arrow" data-adgo="-1" aria-label="'+esc(s.adPrev)+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>'+
+    '<div class="biz-dots" style="--c:'+k.c+'">'+list.map(function(x,n){ return '<button type="button" data-adto="'+n+'" aria-label="'+(n+1)+' / '+list.length+'"'+(n===adI?' aria-current="true"':'')+'></button>'; }).join('')+'</div>'+
+    '<button type="button" class="arrow" data-adgo="1" aria-label="'+esc(s.adNext)+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>' : '';
+  $('bizStage').innerHTML = card + nav;
+}
+function adGo(n){ var l=adList().length; if(!l) return; adI=((n%l)+l)%l; renderBiz(true); }
+function adAuto(){
+  clearInterval(adTimer); adTimer=null;
+  if(adMq && adMq.matches) return;
+  adTimer=setInterval(function(){ if(document.visibilityState!=='hidden' && !$('bizStage').matches(':hover')) adGo(adI+1); }, 4500);
+}
+if(adMq && adMq.addEventListener) adMq.addEventListener('change', adAuto);
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-adgo]'); if(b){ adGo(adI+Number(b.dataset.adgo)); adAuto(); return; }
+  b=e.target.closest('[data-adto]'); if(b){ adGo(Number(b.dataset.adto)); adAuto(); return; }
+  b=e.target.closest('[data-adf]'); if(b){ adFilter=b.dataset.adf; adI=0; renderBiz(true); adAuto(); return; }
+});
+function loadAds(){
+  // tiny version doc first; the photos download only when an ad changed
+  db.collection('meta').doc('ads').get().then(function(m){
+    var v=(m.exists && m.data().v) || 0, c=store.get('sb_ads_cache',null);
+    if(c && c.v===v && c.list){ ADS=c.list; renderBiz(); return; }
+    return db.collection('ads').orderBy('at','desc').limit(30).get().then(function(q){
+      ADS=q.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; });
+      try{ localStorage.setItem('sb_ads_cache', JSON.stringify({v:v,list:ADS})); }catch(err){ try{localStorage.removeItem('sb_ads_cache');}catch(e2){} }
+      renderBiz();
+    });
+  }).catch(function(err){ console.warn('ads:', err && err.code); });
+}
+function bumpAds(){ return db.collection('meta').doc('ads').set({v:Date.now()}).then(loadAds); }
+// admin: add an ad
+function adErr(m){ var e=$('adErr'); e.textContent=m; e.style.display=m?'':'none'; }
+function shrinkPhoto(file){
+  return new Promise(function(ok,bad){
+    var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){
+      var w=img.naturalWidth, h=img.naturalHeight, max=900, sc=Math.min(1,max/Math.max(w,h));
+      var cv=document.createElement('canvas'); cv.width=Math.round(w*sc); cv.height=Math.round(h*sc);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url);
+      var q=0.72, out=cv.toDataURL('image/jpeg',q);
+      while(out.length>110000 && q>0.35){ q-=0.08; out=cv.toDataURL('image/jpeg',q); }
+      if(out.length>110000){ cv.width=Math.round(cv.width*0.7); cv.height=Math.round(cv.height*0.7); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); out=cv.toDataURL('image/jpeg',0.6); }
+      out.length>140000 ? bad('big') : ok(out);
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); bad('img'); };
+    img.src=url;
+  });
+}
+$('adAddBtn').addEventListener('click',function(){
+  if(!isAdmin) return;
+  $('aCat').innerHTML=Object.keys(AD_KINDS).map(function(k){ return '<option value="'+k+'">'+esc(AD_KINDS[k][lang])+'</option>'; }).join('');
+  ['aCity','aName','aDesc','aHours','aPhone','aPhoto'].forEach(function(id){ $(id).value=''; });
+  $('aFeat').checked=false; adPhotoData=''; $('aPrev').style.display='none'; adErr('');
+  $('adDlg').showModal();
+});
+$('adCancel').addEventListener('click',function(){ $('adDlg').close(); });
+$('aPhoto').addEventListener('change',function(){
+  var f=this.files && this.files[0]; adPhotoData=''; $('aPrev').style.display='none'; adErr('');
+  if(!f) return;
+  shrinkPhoto(f).then(function(d){ adPhotoData=d; $('aPrev').src=d; $('aPrev').style.display=''; })
+    .catch(function(){ adErr(S[lang].adBig); });
+});
+$('adForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!(db && isAdmin)) return;
+  var ph=$('aPhone').value.trim(), pd=ph.replace(/[^0-9]/g,'');
+  var a={ cat:$('aCat').value, name:$('aName').value.trim(), city:$('aCity').value.trim(), desc:$('aDesc').value.trim(),
+          hours:$('aHours').value.trim(), phone:ph, photo:adPhotoData, featured:$('aFeat').checked, at:Date.now() };
+  if(!a.name || !a.city || pd.length<6 || pd.length>15){ adErr(S[lang].adNeed); return; }
+  $('adSave').disabled=true;
+  db.collection('ads').add(a).then(bumpAds).then(function(){ $('adDlg').close(); toast(S[lang].adSaved); adFilter='all'; adI=0; })
+    .catch(function(err){ adErr(S[lang].postFail+((err&&err.code)||'error')); })
+    .then(function(){ $('adSave').disabled=false; });
 });
 
 /* ---------- LIVE VISITORS (heartbeat; only the admin can read the count) ---------- */
@@ -1363,9 +1566,9 @@ if(CONFIG.firebase){
     auth.onAuthStateChanged(function(u){
       authUser=u||null;
       isAdmin=!!(u && ((CONFIG.adminUid && u.uid===CONFIG.adminUid) || (CONFIG.adminEmail && u.email && u.email.toLowerCase()===CONFIG.adminEmail.toLowerCase())));
-      watchOnline(); renderAdmin(); renderList(); renderSlider(); renderReviews(); syncLeadSubs(); renderMine();
+      watchOnline(); renderBiz(); renderAdmin(); renderList(); renderSlider(); renderReviews(); syncLeadSubs(); renderMine();
     });
-    startHeartbeat();
+    startHeartbeat(); loadAds(); adAuto();
     db.collection('posts').orderBy('at','desc').limit(200).onSnapshot(function(snap){
       setConn('ok','');
       remote=snap.docs.map(function(d){var x=d.data(); x.id=d.id; return x}); renderList(); renderSlider(); syncLeadSubs(); renderMine();
