@@ -1,5 +1,5 @@
 /* ਸਾਡਾ ਭਾਈਚਾਰਾ — service worker (makes the site installable and open offline) */
-const CACHE = 'sb-v31';
+const CACHE = 'sb-v32';
 const SHELL = [
   './',
   './index.html',

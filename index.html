@@ -191,14 +191,12 @@ details.ins-more .ins-box{border-width:1px;border-color:#E7CBA9;background:#fff}
 .rep-clear{height:30px;padding:0 10px;border-radius:8px;border:1px solid #FCA5A5;background:#fff;color:#991B1B;font-size:12px;font-weight:600}
 .post.flagged{outline:3px solid #FCA5A5}
 
-/* ---------- SPECIAL DAYS BANNER (Shaheedi Hafta etc.) ---------- */
-.special{background:#0B1E4A;color:#fff;border-bottom:6px solid #FF9933}
-.special-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 36px;padding:22px 0}
-.special img{width:min(340px,82vw);height:auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:2px solid rgba(243,198,75,.5)}
-.special-txt{max-width:460px;text-align:center}
-.special-txt h2{margin:0;font-family:'Baloo Paaji 2',sans-serif;font-size:40px;line-height:1.1;color:#F3C64B}
-.special-txt p{margin:10px 0 0;font-size:18px;line-height:1.6;color:#E6EAF5}
-.special-lamps{display:flex;justify-content:center;gap:14px;margin-top:14px}
+/* ---------- SPECIAL DAYS: photos in place of the flags ---------- */
+.flag-photo{display:none;height:250px;width:auto;max-width:100%;border-radius:14px;border:3px solid #F3C64B;box-shadow:0 10px 24px rgba(0,0,0,.45);object-fit:cover}
+.special-on .flag-side .mast{display:none}
+.special-on .flag-photo{display:block}
+@media (max-width:900px){.flag-photo{height:165px}}
+@media (max-width:520px){.flag-photo{height:140px}}
 
 /* ---------- BUSINESS ADS ---------- */
 .biz{padding-top:8px;padding-bottom:28px}
@@ -379,6 +377,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
         <div class="pole"></div>
         <div class="flag tiranga" id="flagIndia"></div>
       </div>
+      <img class="flag-photo" src="shaheedi-left.jpg" alt="ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਅਤੇ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ">
     </div>
 
     <div class="center">
@@ -422,6 +421,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
         <div class="pole"></div>
         <svg class="finial" id="finial" viewBox="0 0 100 100" aria-hidden="true"></svg>
       </div>
+      <img class="flag-photo" src="shaheedi-right.jpg" alt="ਸਫ਼ਰ-ਏ-ਸ਼ਹਾਦਤ">
     </div>
   </div>
   <div class="ticker" role="note">
@@ -459,16 +459,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
 </nav>
 
 <main>
-  <section class="special" id="special" hidden>
-    <div class="wrap special-in">
-      <img src="shaheedi.jpg" alt="ਸਫ਼ਰ-ਏ-ਸ਼ਹਾਦਤ — ਸ਼ਹੀਦੀ ਹਫ਼ਤਾ" loading="eager">
-      <div class="special-txt">
-        <h2>ਸ਼ਹੀਦੀ ਹਫ਼ਤਾ</h2>
-        <p>ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ, ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਅਤੇ ਸਮੂਹ ਸਿੰਘਾਂ ਦੀ ਲਾਸਾਨੀ ਸ਼ਹਾਦਤ ਨੂੰ ਕੋਟਿ-ਕੋਟਿ ਪ੍ਰਣਾਮ</p>
-        <div class="special-lamps"><svg width="38" height="38" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 6 C44 20 46 30 35 40 C24 30 26 20 35 6Z" fill="#FFB627"/><path d="M35 18 C40 26 40 32 35 37 C30 32 30 26 35 18Z" fill="#FFF3C4"/><path d="M8 44 H62 C60 58 50 64 35 64 C20 64 10 58 8 44Z" fill="#C2410C"/></svg><svg width="38" height="38" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 6 C44 20 46 30 35 40 C24 30 26 20 35 6Z" fill="#FFB627"/><path d="M35 18 C40 26 40 32 35 37 C30 32 30 26 35 18Z" fill="#FFF3C4"/><path d="M8 44 H62 C60 58 50 64 35 64 C20 64 10 58 8 44Z" fill="#C2410C"/></svg><svg width="38" height="38" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 6 C44 20 46 30 35 40 C24 30 26 20 35 6Z" fill="#FFB627"/><path d="M35 18 C40 26 40 32 35 37 C30 32 30 26 35 18Z" fill="#FFF3C4"/><path d="M8 44 H62 C60 58 50 64 35 64 C20 64 10 58 8 44Z" fill="#C2410C"/></svg><svg width="38" height="38" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 6 C44 20 46 30 35 40 C24 30 26 20 35 6Z" fill="#FFB627"/><path d="M35 18 C40 26 40 32 35 37 C30 32 30 26 35 18Z" fill="#FFF3C4"/><path d="M8 44 H62 C60 58 50 64 35 64 C20 64 10 58 8 44Z" fill="#C2410C"/></svg></div>
-      </div>
-    </div>
-  </section>
+
   <section class="wrap intro">
     <div class="intro-text">
       <h2 class="display" data-i18n="h2"></h2>
@@ -584,7 +575,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
   </div>
   <div class="wrap">
     <span>© <span data-i18n="brand"></span></span>
-    <span><span data-i18n="foot"></span> · v31</span>
+    <span><span data-i18n="foot"></span> · v32</span>
   </div>
 </footer>
 
@@ -1098,7 +1089,11 @@ $('leadForm').addEventListener('submit',function(e){
 (function(){
   var FROM='2026-12-21', TO='2026-12-28';
   var d=new Date(), t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  if(t>=FROM && t<=TO) $('special').hidden=false;
+  if(!(t>=FROM && t<=TO)) return;
+  document.documentElement.classList.add('special-on');
+  var TRIB='🙏 ਸਰਬੰਸਦਾਨੀ ਸਾਹਿਬ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਸਾਹਿਬ ਜੀ ਦੇ ਪਰਿਵਾਰ — ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ — ਦੀ ਲਾਸਾਨੀ ਸ਼ਹਾਦਤ ਨੂੰ ਕੋਟਿ-ਕੋਟਿ ਪ੍ਰਣਾਮ 🙏';
+  Object.keys(S).forEach(function(L){ S[L].noticeSp = TRIB + '   |   ' + S[L].notice; });
+  document.querySelectorAll('.ticker [data-i18n="notice"]').forEach(function(el){ el.setAttribute('data-i18n','noticeSp'); el.textContent=S[lang].noticeSp; });
 })();
 
 /* ---------- BUSINESS ADS (only the admin adds or removes; photos cached on the device) ---------- */
