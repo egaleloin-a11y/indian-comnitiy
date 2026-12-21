@@ -191,12 +191,15 @@ details.ins-more .ins-box{border-width:1px;border-color:#E7CBA9;background:#fff}
 .rep-clear{height:30px;padding:0 10px;border-radius:8px;border:1px solid #FCA5A5;background:#fff;color:#991B1B;font-size:12px;font-weight:600}
 .post.flagged{outline:3px solid #FCA5A5}
 
-/* ---------- SPECIAL DAYS: photos in place of the flags ---------- */
-.flag-photo{display:none;height:250px;width:auto;max-width:100%;border-radius:14px;border:3px solid #F3C64B;box-shadow:0 10px 24px rgba(0,0,0,.45);object-fit:cover}
-.special-on .flag-side .mast{display:none}
+/* ---------- SPECIAL DAYS: small photos above the flags ---------- */
+.flag-photo{display:none;height:130px;width:auto;border-radius:10px;border:2px solid #F3C64B;box-shadow:0 6px 16px rgba(0,0,0,.45);margin-bottom:26px}
+.special-on .flag-side{flex-direction:column}
+.special-on .flag-side.left{align-items:flex-start}
+.special-on .flag-side.right{align-items:flex-end}
 .special-on .flag-photo{display:block}
-@media (max-width:900px){.flag-photo{height:165px}}
-@media (max-width:520px){.flag-photo{height:140px}}
+.special-on .flag-side .mast{order:2}
+@media (max-width:900px){.flag-photo{height:92px;margin-bottom:22px}}
+@media (max-width:520px){.flag-photo{height:78px;margin-bottom:20px}}
 
 /* ---------- BUSINESS ADS ---------- */
 .biz{padding-top:8px;padding-bottom:28px}
@@ -575,7 +578,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
   </div>
   <div class="wrap">
     <span>© <span data-i18n="brand"></span></span>
-    <span><span data-i18n="foot"></span> · v32</span>
+    <span><span data-i18n="foot"></span> · v33</span>
   </div>
 </footer>
 
