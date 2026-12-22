@@ -201,6 +201,32 @@ details.ins-more .ins-box{border-width:1px;border-color:#E7CBA9;background:#fff}
 @media (max-width:900px){.flag-photo{height:92px;margin-bottom:22px}}
 @media (max-width:520px){.flag-photo{height:78px;margin-bottom:20px}}
 
+/* ---------- AMAZON (affiliate) ---------- */
+.amz-strip{padding-top:14px;padding-bottom:6px}
+.amz-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.amz-head h2{margin:0;font-size:22px;line-height:1.2}
+.amz-head a{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.amz-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+.amz-row .amz-card{flex:0 0 156px;scroll-snap-align:start}
+.amz-card{display:flex;flex-direction:column;background:#fff;border:1px solid #EAD9C2;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 4px 14px rgba(11,30,74,.07)}
+.amz-pic{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center}
+.amz-pic img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+.amz-pic .amz-ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:700;font-size:14px;color:#fff;background:var(--c)}
+.amz-pic.noimg .amz-ph{display:flex}
+.amz-pic.noimg img{display:none}
+.amz-body{padding:9px 10px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
+.amz-name{font-weight:700;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.amz-cat{align-self:flex-start;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--c)}
+.amz-go{margin-top:auto;height:40px;border-radius:10px;background:#EA580C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.amz-note{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.amz-full{padding-top:10px;padding-bottom:28px}
+.amz-full h2{font-size:30px;margin:0 0 4px}
+.amz-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.amz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.amz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.amz-disc{margin-top:14px;padding:12px 14px;border-radius:14px;background:#F3EADF;font-size:13px;line-height:1.55;color:#5C4A3A}
+.amz-disc p{margin:0 0 4px}
+
 /* ---------- BUSINESS ADS ---------- */
 .biz{padding-top:8px;padding-bottom:28px}
 .biz-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
@@ -500,6 +526,12 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
 
 <main>
 
+  <section class="wrap amz-strip" id="amzStrip" aria-label="Amazon">
+    <div class="amz-head"><h2 class="display" data-i18n="amzH"></h2><a href="#amazon" data-i18n="amzAll"></a></div>
+    <div class="amz-row" id="amzRow"></div>
+    <p class="amz-note" data-i18n="amzShort"></p>
+  </section>
+
   <section class="wrap intro">
     <div class="intro-text">
       <h2 class="display" data-i18n="h2"></h2>
@@ -552,6 +584,16 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
       <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="conn" id="conn"><i></i><span id="connTxt"></span></span><small id="listNote"></small></span>
     </div>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap amz-full" id="amazon">
+    <div class="biz-head">
+      <div><h2 class="display" data-i18n="amzH"></h2><p data-i18n="amzP" style="margin:2px 0 0;color:var(--muted)"></p></div>
+      <button type="button" class="btn btn-primary" id="amzAddBtn" style="display:none" data-i18n="amzAdd"></button>
+    </div>
+    <div class="biz-chips" id="amzChips" role="group"></div>
+    <div class="amz-grid" id="amzGrid"></div>
+    <div class="amz-disc"><p data-i18n="amzDisc"></p><p>En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p></div>
   </section>
 
   <section class="wrap reviews" id="reviews">
@@ -615,7 +657,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
   </div>
   <div class="wrap">
     <span>© <span data-i18n="brand"></span></span>
-    <span><span data-i18n="foot"></span> · v34</span>
+    <span><span data-i18n="foot"></span> · v35</span>
   </div>
 </footer>
 
@@ -641,6 +683,24 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
     <div class="dlg-actions">
       <button type="button" class="btn btn-ghost" id="cancelPost" data-i18n="cancel"></button>
       <button type="submit" class="btn btn-primary" data-i18n="send"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="amzDlg" aria-labelledby="amzTitle">
+  <form class="dlg" id="amzForm" method="dialog">
+    <h2 class="display" id="amzTitle" data-i18n="amzAdd"></h2>
+    <p class="hint" data-i18n="amzFormP"></p>
+    <div class="fgrid">
+      <div class="field full"><label for="zLink" data-i18n="amzLink"></label><input id="zLink" type="url" required placeholder="https://www.amazon.es/.../dp/B0XXXXXXXX"></div>
+      <div class="field full"><label for="zName" data-i18n="amzName"></label><input id="zName" type="text" required maxlength="80"></div>
+      <div class="field"><label for="zCat" data-i18n="fCat"></label><select id="zCat"></select></div>
+      <div class="field"><label style="display:flex;align-items:center;gap:10px;min-height:44px;margin-top:22px"><input id="zFront" type="checkbox" checked style="width:22px;height:22px"> <span data-i18n="amzFront"></span></label></div>
+    </div>
+    <p id="amzErr" role="alert" style="display:none;margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#FEE2E2;color:#991B1B;font-weight:600;font-size:15px;line-height:1.5"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-ghost" id="amzCancel" data-i18n="cancel"></button>
+      <button type="submit" class="btn btn-primary" id="amzSave" data-i18n="adSave"></button>
     </div>
   </form>
 </dialog>
@@ -805,7 +865,8 @@ document.getElementById('finial').innerHTML = khandaSVG('#F3D27A');
 
 /* ================= TEXT ================= */
 var S = {
-  pa:{ adOffer:'ਫ਼ੋਟੋ ਉੱਤੇ ਵੱਡੀ ਲਾਈਨ (ਆਫ਼ਰ) — ਜਿਵੇਂ: ਅੱਜ ਦੀ ਖ਼ਾਸ ਥਾਲੀ', sampleNote:'ਉਦਾਹਰਨ ਐਡ — ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ ਵੀ ਇੱਥੇ ਮੁਫ਼ਤ ਲੱਗ ਸਕਦੀ ਹੈ', sampleAdMsg:'ਇਹ ਨਮੂਨਾ ਐਡ ਹੈ — ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ ਐਡ ਵੀ ਇਸ ਤਰ੍ਹਾਂ ਮੁਫ਼ਤ ਲੱਗ ਸਕਦੀ ਹੈ', sampleAd:'ਨਮੂਨਾ', bizH:'ਸਾਡੇ ਕਾਰੋਬਾਰ', bizP:'ਸਪੇਨ ਵਿੱਚ ਪੰਜਾਬੀ ਦੁਕਾਨਾਂ, ਰੈਸਟੋਰੈਂਟ ਤੇ ਸੇਵਾਵਾਂ — ਸਿੱਧਾ ਵਟਸਐਪ ਕਰੋ', bizAll:'ਸਾਰੇ', bizEmpty:'ਇਸ ਕਿਸਮ ਦੀ ਹਾਲੇ ਕੋਈ ਐਡ ਨਹੀਂ।', bizPromoH:'ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ ਲਗਵਾਓ — ਬਿਲਕੁਲ ਮੁਫ਼ਤ', bizPromoP:'ਐਡ ਦਾ ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲੱਗਦਾ। ਦੁਕਾਨ, ਰੈਸਟੋਰੈਂਟ ਜਾਂ ਕੋਈ ਵੀ ਸੇਵਾ — ਫ਼ੋਟੋ, ਨਾਮ, ਸ਼ਹਿਰ ਤੇ ਨੰਬਰ ਭੇਜੋ, ਅਸੀਂ ਤੁਹਾਡੀ ਐਡ ਮੁਫ਼ਤ ਲਗਾ ਦੇਵਾਂਗੇ।', bizPromoBtn:'ਸੰਪਰਕ ਕਰੋ', bizMailSub:'ਮੇਰੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ', adFeatured:'ਖ਼ਾਸ', adCall:'ਫ਼ੋਨ ਕਰੋ', adPrev:'ਪਿਛਲੀ ਐਡ', adNext:'ਅਗਲੀ ਐਡ',
+  pa:{ amzH:'🛒 ਕੰਮ ਦੀਆਂ ਚੀਜ਼ਾਂ — Amazon ਤੋਂ', amzAll:'ਸਾਰੇ ਦੇਖੋ →', amzShort:'Amazon ਐਫ਼ਿਲੀਏਟ ਲਿੰਕ — ਖ਼ਰੀਦਣ ਉੱਤੇ ਸਾਈਟ ਨੂੰ ਥੋੜ੍ਹਾ ਕਮਿਸ਼ਨ ਮਿਲਦਾ ਹੈ।', amzP:'ਭਾਈਚਾਰੇ ਲਈ ਚੁਣਿਆ ਸਾਮਾਨ — ਸਿੱਧਾ ਘਰ ਤੱਕ। ਕੀਮਤ Amazon ਉੱਤੇ ਦੇਖੋ।', amzGo:'Amazon ਉੱਤੇ ਦੇਖੋ', amzDisc:'ਅਸੀਂ Amazon ਦੇ ਐਫ਼ਿਲੀਏਟ ਹਾਂ: ਇਹਨਾਂ ਲਿੰਕਾਂ ਤੋਂ ਖ਼ਰੀਦਣ ਉੱਤੇ ਸਾਈਟ ਨੂੰ ਥੋੜ੍ਹਾ ਕਮਿਸ਼ਨ ਮਿਲਦਾ ਹੈ — ਤੁਹਾਡੀ ਕੀਮਤ ਨਹੀਂ ਵਧਦੀ। ਇਸ ਨਾਲ ਸਾਈਟ ਮੁਫ਼ਤ ਚੱਲਦੀ ਹੈ।', amzNav:'Amazon', amzAdd:'+ ਨਵੀਂ ਚੀਜ਼', amzFormP:'ਸਿਰਫ਼ ਐਡਮਿਨ ਲਈ। Amazon.es ਉੱਤੇ ਚੀਜ਼ ਦਾ ਪੰਨਾ ਖੋਲ੍ਹ ਕੇ ਉੱਪਰੋਂ ਪੂਰਾ ਪਤਾ ਕਾਪੀ ਕਰਕੇ ਪਾਓ (ਜਿਸ ਵਿੱਚ /dp/ ਹੋਵੇ)।', amzLink:'Amazon ਲਿੰਕ', amzName:'ਚੀਜ਼ ਦਾ ਨਾਮ (ਪੰਜਾਬੀ ਵਿੱਚ)', amzFront:'ਸਾਹਮਣੇ ਵਾਲੀ ਪੱਟੀ ਵਿੱਚ ਵੀ ਦਿਖਾਓ', amzBad:'ਇਹ ਲਿੰਕ ਕਿਸੇ ਚੀਜ਼ ਦਾ ਪੰਨਾ ਨਹੀਂ — ਪਤੇ ਵਿੱਚ /dp/ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।', amzSaved:'ਚੀਜ਼ ਜੋੜ ਦਿੱਤੀ',
+    adOffer:'ਫ਼ੋਟੋ ਉੱਤੇ ਵੱਡੀ ਲਾਈਨ (ਆਫ਼ਰ) — ਜਿਵੇਂ: ਅੱਜ ਦੀ ਖ਼ਾਸ ਥਾਲੀ', sampleNote:'ਉਦਾਹਰਨ ਐਡ — ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ ਵੀ ਇੱਥੇ ਮੁਫ਼ਤ ਲੱਗ ਸਕਦੀ ਹੈ', sampleAdMsg:'ਇਹ ਨਮੂਨਾ ਐਡ ਹੈ — ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ ਐਡ ਵੀ ਇਸ ਤਰ੍ਹਾਂ ਮੁਫ਼ਤ ਲੱਗ ਸਕਦੀ ਹੈ', sampleAd:'ਨਮੂਨਾ', bizH:'ਸਾਡੇ ਕਾਰੋਬਾਰ', bizP:'ਸਪੇਨ ਵਿੱਚ ਪੰਜਾਬੀ ਦੁਕਾਨਾਂ, ਰੈਸਟੋਰੈਂਟ ਤੇ ਸੇਵਾਵਾਂ — ਸਿੱਧਾ ਵਟਸਐਪ ਕਰੋ', bizAll:'ਸਾਰੇ', bizEmpty:'ਇਸ ਕਿਸਮ ਦੀ ਹਾਲੇ ਕੋਈ ਐਡ ਨਹੀਂ।', bizPromoH:'ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ ਲਗਵਾਓ — ਬਿਲਕੁਲ ਮੁਫ਼ਤ', bizPromoP:'ਐਡ ਦਾ ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲੱਗਦਾ। ਦੁਕਾਨ, ਰੈਸਟੋਰੈਂਟ ਜਾਂ ਕੋਈ ਵੀ ਸੇਵਾ — ਫ਼ੋਟੋ, ਨਾਮ, ਸ਼ਹਿਰ ਤੇ ਨੰਬਰ ਭੇਜੋ, ਅਸੀਂ ਤੁਹਾਡੀ ਐਡ ਮੁਫ਼ਤ ਲਗਾ ਦੇਵਾਂਗੇ।', bizPromoBtn:'ਸੰਪਰਕ ਕਰੋ', bizMailSub:'ਮੇਰੇ ਕਾਰੋਬਾਰ ਦੀ ਐਡ', adFeatured:'ਖ਼ਾਸ', adCall:'ਫ਼ੋਨ ਕਰੋ', adPrev:'ਪਿਛਲੀ ਐਡ', adNext:'ਅਗਲੀ ਐਡ',
     adAdd:'+ ਨਵੀਂ ਐਡ', adFormP:'ਸਿਰਫ਼ ਐਡਮਿਨ ਲਈ। ਫ਼ੋਟੋ ਆਪੇ ਛੋਟੀ ਕਰ ਦਿੱਤੀ ਜਾਵੇਗੀ।', adName:'ਕਾਰੋਬਾਰ ਦਾ ਨਾਮ', adDesc:'ਛੋਟਾ ਵੇਰਵਾ', adHours:'ਖੁੱਲ੍ਹਣ ਦਾ ਸਮਾਂ', adPhoto:'ਫ਼ੋਟੋ', adFeat:'⭐ ਖ਼ਾਸ ਐਡ (ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਦਿਸੇ)', adSave:'ਐਡ ਪਾਓ', adSaved:'ਐਡ ਪਾ ਦਿੱਤੀ', adBig:'ਫ਼ੋਟੋ ਬਹੁਤ ਵੱਡੀ ਹੈ, ਕੋਈ ਹੋਰ ਫ਼ੋਟੋ ਚੁਣੋ', adNeed:'ਨਾਮ ਅਤੇ ਸਹੀ ਨੰਬਰ ਜ਼ਰੂਰੀ ਹਨ',
     ctH:'ਸੰਪਰਕ', ctP:'ਪੋਸਟ ਹਟਵਾਉਣੀ ਹੋਵੇ, ਕੋਈ ਸ਼ਿਕਾਇਤ ਹੋਵੇ ਜਾਂ ਪ੍ਰਬੰਧਕਾਂ ਨਾਲ ਕੋਈ ਗੱਲ ਕਰਨੀ ਹੋਵੇ, ਤਾਂ ਇਸ ਈਮੇਲ ਉੱਤੇ ਲਿਖੋ (ਪੋਸਟ ਦਾ ਸਿਰਲੇਖ ਅਤੇ ਸ਼ਹਿਰ ਜ਼ਰੂਰ ਲਿਖੋ):', pvH:'ਪ੍ਰਾਈਵੇਸੀ — ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ', pvP:'ਇਹ ਸਾਈਟ ਸਿਰਫ਼ ਉਹੀ ਰੱਖਦੀ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪ ਪੋਸਟ ਵਿੱਚ ਲਿਖਦੇ ਹੋ (ਸਿਰਲੇਖ, ਸ਼ਹਿਰ, ਵੇਰਵਾ, ਨੰਬਰ)। ਜੇ ਤੁਸੀਂ ਨੰਬਰ ਦਿਖਾਉਂਦੇ ਹੋ ਤਾਂ ਉਹ ਸਭ ਨੂੰ ਦਿਸਦਾ ਹੈ; ਲੁਕੇ ਨੰਬਰ ਵਾਲੀ ਪੋਸਟ ਉੱਤੇ ਛੱਡਿਆ ਨੰਬਰ ਸਿਰਫ਼ ਪੋਸਟ ਵਾਲੇ ਅਤੇ ਪ੍ਰਬੰਧਕ ਨੂੰ ਦਿਸਦਾ ਹੈ। ਜਾਣਕਾਰੀ Google Firebase ਉੱਤੇ ਰੱਖੀ ਜਾਂਦੀ ਹੈ। ਨਾ ਕੋਈ ਜਾਣਕਾਰੀ ਵੇਚੀ ਜਾਂਦੀ ਹੈ, ਨਾ ਇਸ਼ਤਿਹਾਰਾਂ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਆਪਣੀ ਪੋਸਟ ਜਾਂ ਨੰਬਰ ਹਟਵਾਉਣ ਲਈ ਉੱਪਰਲੀ ਈਮੇਲ ਉੱਤੇ ਲਿਖੋ।',
     fContact:'ਲੋਕ ਤੁਹਾਡੇ ਨਾਲ ਕਿਵੇਂ ਸੰਪਰਕ ਕਰਨ?', cShow:'ਮੇਰਾ ਨੰਬਰ ਦਿਖਾਓ', cHide:'ਨੰਬਰ ਲੁਕਾਓ', cHintShow:'ਤੁਹਾਡਾ ਨੰਬਰ ਪੋਸਟ ਉੱਤੇ ਸਭ ਨੂੰ ਦਿਸੇਗਾ ਅਤੇ ਲੋਕ ਸਿੱਧਾ ਵਟਸਐਪ ਕਰ ਸਕਣਗੇ।', cHintHide:'ਤੁਹਾਡਾ ਨੰਬਰ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿਸੇਗਾ। ਦਿਲਚਸਪੀ ਵਾਲੇ ਲੋਕ ਆਪਣਾ ਨੰਬਰ ਛੱਡਣਗੇ, ਜੋ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ "ਮੇਰੀਆਂ ਪੋਸਟਾਂ" ਵਿੱਚ ਦਿਸੇਗਾ — ਇਸੇ ਫ਼ੋਨ ਉੱਤੇ।',
@@ -827,7 +888,8 @@ var S = {
     formH:'ਨਵੀਂ ਪੋਸਟ ਪਾਓ', formP:'ਮੁਫ਼ਤ। ਦਿਨ ਵਿੱਚ 1 ਪੋਸਟ, ਲਿੰਕ ਨਹੀਂ ਪਾਉਣੇ।', fCat:'ਖਾਨਾ', fTitle:'ਸਿਰਲੇਖ', fBody:'ਪੂਰੀ ਗੱਲ ਲਿਖੋ', fPhone:'ਫ਼ੋਨ / ਵਟਸਐਪ', cancel:'ਰੱਦ ਕਰੋ', send:'ਪੋਸਟ ਕਰੋ',
     saved:'ਪੋਸਟ ਪੈ ਗਈ! (ਹਾਲੇ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ/ਕੰਪਿਊਟਰ ਉੱਤੇ ਦਿਸੇਗੀ)', savedAll:'ਪੋਸਟ ਪੈ ਗਈ! ਹੁਣ ਸਾਰਿਆਂ ਨੂੰ ਦਿਸੇਗੀ', demo:'ਇਹ ਨਮੂਨਾ ਪੋਸਟ ਹੈ', soon:'ਲੌਗ ਇਨ ਅਸਲ ਵੈੱਬਸਾਈਟ ਵਿੱਚ ਆਵੇਗਾ', none:'ਹਾਲੇ ਇੱਥੇ ਕੋਈ ਪੋਸਟ ਨਹੀਂ — ਪਹਿਲੀ ਪੋਸਟ ਤੁਸੀਂ ਪਾਓ!', now:'ਹੁਣੇ',
     when:['ਅੱਜ','ਕੱਲ੍ਹ','2 ਦਿਨ ਪਹਿਲਾਂ'], cityPh:'[ਸ਼ਹਿਰ]' },
-  en:{ adOffer:'Big line on the photo (offer) — e.g. Today’s special thali', sampleNote:'Example ad — your business can be here too, free', sampleAdMsg:'This is a sample ad — your business can have one like it, free', sampleAd:'Sample', bizH:'Our businesses', bizP:'Punjabi shops, restaurants and services in Spain — WhatsApp them directly', bizAll:'All', bizEmpty:'No ads of this kind yet.', bizPromoH:'Advertise your business — completely free', bizPromoP:'Ads cost nothing. Shop, restaurant or any service — send a photo, name, city and number and we will put up your ad for free.', bizPromoBtn:'Contact us', bizMailSub:'Ad for my business', adFeatured:'Featured', adCall:'Call', adPrev:'Previous ad', adNext:'Next ad',
+  en:{ amzH:'🛒 Useful things — from Amazon', amzAll:'See all →', amzShort:'Amazon affiliate links — the site earns a small commission on purchases.', amzP:'Picked for our community — delivered to your door. See the price on Amazon.', amzGo:'See on Amazon', amzDisc:'We are an Amazon affiliate: buying through these links gives the site a small commission — your price does not change. It helps keep the site free.', amzNav:'Amazon', amzAdd:'+ New item', amzFormP:'Admin only. Open the product page on Amazon.es and paste the full address (it contains /dp/).', amzLink:'Amazon link', amzName:'Item name', amzFront:'Also show in the front strip', amzBad:'That is not a product page — the address must contain /dp/.', amzSaved:'Item added',
+    adOffer:'Big line on the photo (offer) — e.g. Today’s special thali', sampleNote:'Example ad — your business can be here too, free', sampleAdMsg:'This is a sample ad — your business can have one like it, free', sampleAd:'Sample', bizH:'Our businesses', bizP:'Punjabi shops, restaurants and services in Spain — WhatsApp them directly', bizAll:'All', bizEmpty:'No ads of this kind yet.', bizPromoH:'Advertise your business — completely free', bizPromoP:'Ads cost nothing. Shop, restaurant or any service — send a photo, name, city and number and we will put up your ad for free.', bizPromoBtn:'Contact us', bizMailSub:'Ad for my business', adFeatured:'Featured', adCall:'Call', adPrev:'Previous ad', adNext:'Next ad',
     adAdd:'+ New ad', adFormP:'Admin only. The photo is made smaller automatically.', adName:'Business name', adDesc:'Short description', adHours:'Opening hours', adPhoto:'Photo', adFeat:'⭐ Featured ad (shown first)', adSave:'Add ad', adSaved:'Ad added', adBig:'Photo too large, choose another', adNeed:'Name and a valid number are required',
     ctH:'Contact', ctP:'To remove a post, report a problem or talk to the admins, write to this email (please include the post title and city):', pvH:'Privacy — your data', pvP:'This site only stores what you write in a post yourself (title, city, details, number). If you show your number, everyone can see it; a number left on a hidden-number post is visible only to the poster and the admin. Data is stored on Google Firebase. Nothing is sold or used for advertising. To have your post or number removed, write to the email above.',
     fContact:'How should people contact you?', cShow:'Show my number', cHide:'Hide my number', cHintShow:'Your number will be visible on the post and people can WhatsApp you directly.', cHintHide:'Nobody will see your number. Interested people leave their own number, which only you see under "My posts" — on this same phone.',
@@ -849,7 +911,8 @@ var S = {
     formH:'Create a post', formP:'Free. 1 post per day, no links.', fCat:'Section', fTitle:'Title', fBody:'Write the details', fPhone:'Phone / WhatsApp', cancel:'Cancel', send:'Post',
     saved:'Posted! (For now it only shows on this device)', savedAll:'Posted! Everyone can see it now', demo:'This is a sample post', soon:'Log in comes in the real website', none:'No posts here yet — be the first to post!', now:'Just now',
     when:['Today','Yesterday','2 days ago'], cityPh:'[City]' },
-  es:{ adOffer:'Frase grande sobre la foto (oferta) — p. ej. Thali especial del día', sampleNote:'Anuncio de ejemplo — tu negocio también puede estar aquí, gratis', sampleAdMsg:'Es un anuncio de ejemplo — tu negocio puede tener uno igual, gratis', sampleAd:'Ejemplo', bizH:'Nuestros negocios', bizP:'Tiendas, restaurantes y servicios punyabíes en España — escríbeles por WhatsApp', bizAll:'Todos', bizEmpty:'Aún no hay anuncios de este tipo.', bizPromoH:'Anuncia tu negocio — totalmente gratis', bizPromoP:'Los anuncios no cuestan nada. Tienda, restaurante o cualquier servicio — envía foto, nombre, ciudad y teléfono y publicaremos tu anuncio gratis.', bizPromoBtn:'Contactar', bizMailSub:'Anuncio para mi negocio', adFeatured:'Destacado', adCall:'Llamar', adPrev:'Anuncio anterior', adNext:'Anuncio siguiente',
+  es:{ amzH:'🛒 Cosas útiles — de Amazon', amzAll:'Ver todo →', amzShort:'Enlaces de afiliado de Amazon — la web recibe una pequeña comisión por las compras.', amzP:'Elegido para nuestra comunidad — a domicilio. Consulta el precio en Amazon.', amzGo:'Ver en Amazon', amzDisc:'Somos afiliados de Amazon: si compras con estos enlaces la web recibe una pequeña comisión — tu precio no cambia. Así la web sigue siendo gratuita.', amzNav:'Amazon', amzAdd:'+ Nuevo producto', amzFormP:'Solo administración. Abre la página del producto en Amazon.es y pega la dirección completa (contiene /dp/).', amzLink:'Enlace de Amazon', amzName:'Nombre del producto', amzFront:'Mostrar también en la franja de arriba', amzBad:'Eso no es la página de un producto — la dirección debe contener /dp/.', amzSaved:'Producto añadido',
+    adOffer:'Frase grande sobre la foto (oferta) — p. ej. Thali especial del día', sampleNote:'Anuncio de ejemplo — tu negocio también puede estar aquí, gratis', sampleAdMsg:'Es un anuncio de ejemplo — tu negocio puede tener uno igual, gratis', sampleAd:'Ejemplo', bizH:'Nuestros negocios', bizP:'Tiendas, restaurantes y servicios punyabíes en España — escríbeles por WhatsApp', bizAll:'Todos', bizEmpty:'Aún no hay anuncios de este tipo.', bizPromoH:'Anuncia tu negocio — totalmente gratis', bizPromoP:'Los anuncios no cuestan nada. Tienda, restaurante o cualquier servicio — envía foto, nombre, ciudad y teléfono y publicaremos tu anuncio gratis.', bizPromoBtn:'Contactar', bizMailSub:'Anuncio para mi negocio', adFeatured:'Destacado', adCall:'Llamar', adPrev:'Anuncio anterior', adNext:'Anuncio siguiente',
     adAdd:'+ Nuevo anuncio', adFormP:'Solo administración. La foto se reduce automáticamente.', adName:'Nombre del negocio', adDesc:'Descripción corta', adHours:'Horario', adPhoto:'Foto', adFeat:'⭐ Anuncio destacado (sale primero)', adSave:'Añadir anuncio', adSaved:'Anuncio añadido', adBig:'Foto demasiado grande, elige otra', adNeed:'Nombre y un teléfono válido son obligatorios',
     ctH:'Contacto', ctP:'Para eliminar un anuncio, avisar de un problema o hablar con la administración, escribe a este correo (indica el título y la ciudad del anuncio):', pvH:'Privacidad — tus datos', pvP:'Este sitio solo guarda lo que tú escribes en un anuncio (título, ciudad, detalles, número). Si muestras tu número, todos pueden verlo; un número dejado en un anuncio con número oculto solo lo ven quien publicó y la administración. Los datos se guardan en Google Firebase. No se venden ni se usan para publicidad. Para eliminar tu anuncio o tu número (derecho de supresión, RGPD), escribe al correo de arriba.',
     fContact:'¿Cómo quieres que te contacten?', cShow:'Mostrar mi número', cHide:'Ocultar mi número', cHintShow:'Tu número se verá en el anuncio y la gente podrá escribirte por WhatsApp.', cHintHide:'Nadie verá tu número. Los interesados dejarán el suyo, que solo verás tú en "Mis anuncios" — en este mismo móvil.',
@@ -932,7 +995,7 @@ function renderStatic(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=s[el.getAttribute('data-i18n')]});
   document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=s[el.getAttribute('data-i18n-ph')]});
   document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===lang?'true':'false')});
-  $('navLinks').innerHTML = KEYS.map(function(k){return '<a href="#lists" data-go="'+k+'">'+esc(T[k][lang][0])+'</a>'}).join('') + '<a href="#reviews">'+esc(s.revNav)+'</a>';
+  $('navLinks').innerHTML = KEYS.map(function(k){return '<a href="#lists" data-go="'+k+'">'+esc(T[k][lang][0])+'</a>'}).join('') + '<a href="#amazon">'+esc(s.amzNav)+'</a>' + '<a href="#reviews">'+esc(s.revNav)+'</a>';
   $('cards').innerHTML = KEYS.map(function(k){return '<button type="button" class="card" data-go="'+k+'"><div class="bar" style="background:'+T[k].c+'"></div><b>'+esc(T[k][lang][0])+'</b><span>'+esc(T[k][lang][1])+'</span></button>'}).join('');
   $('fCat').innerHTML = KEYS.map(function(k){return '<option value="'+k+'">'+esc(T[k][lang][0])+'</option>'}).join('');
   $('fCat').value = tab;
@@ -1029,7 +1092,7 @@ function renderSlider(){
   var copy = html.replace(/<article /g,'<article aria-hidden="true" ').replace(/<a /g,'<a tabindex="-1" ').replace(/<button /g,'<button tabindex="-1" ');
   $('slider').innerHTML = html + copy;
 }
-function renderAll(){if(window.__adm){renderMine(); if($('postDlg')) $('contactHint').textContent = contactMode==='hide' ? S[lang].cHintHide : S[lang].cHintShow;} renderConn();renderStatic();renderList();renderSlider();renderRadio();renderLike();renderStars();renderReviews();if(window.__adm){renderAdmin();renderBiz();}}
+function renderAll(){if(window.__adm){renderMine(); if($('postDlg')) $('contactHint').textContent = contactMode==='hide' ? S[lang].cHintHide : S[lang].cHintShow;} renderConn();renderStatic();renderList();renderSlider();renderRadio();renderLike();renderStars();renderReviews();if(window.__adm){renderAdmin();renderBiz();renderAmz();}}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',function(e){
@@ -1088,6 +1151,10 @@ document.addEventListener('click',function(e){
       .then(function(){ toast(S[lang].deleted); clearReports(id,true); }).catch(function(){ toast('Error'); });
     return;
   }
+  if(FB && db && isAdmin && kind==='amz'){
+    db.collection('products').doc(id).delete().then(bumpAmz).then(function(){ toast(S[lang].deleted); }).catch(function(){ toast('Error'); });
+    return;
+  }
   if(FB && db && isAdmin && kind==='ad'){
     db.collection('ads').doc(id).delete().then(bumpAds).then(function(){ toast(S[lang].deleted); adI=0; }).catch(function(){ toast('Error'); });
     return;
@@ -1135,6 +1202,84 @@ $('leadForm').addEventListener('submit',function(e){
   Object.keys(S).forEach(function(L){ S[L].noticeSp = TRIB + '   |   ' + S[L].notice; });
   document.querySelectorAll('.ticker [data-i18n="notice"]').forEach(function(el){ el.setAttribute('data-i18n','noticeSp'); el.textContent=S[lang].noticeSp; });
 })();
+
+/* ---------- AMAZON AFFILIATE ---------- */
+var AMZ_TAG='indiancommuni-21';
+var AMZ_KINDS={
+  faith:{c:'#B45309',pa:'ਧਾਰਮਿਕ',en:'Faith',es:'Religión'},
+  clothes:{c:'#7C3AED',pa:'ਕੱਪੜੇ',en:'Clothes',es:'Ropa'},
+  books:{c:'#0369A1',pa:'ਕਿਤਾਬਾਂ',en:'Books',es:'Libros'},
+  kitchen:{c:'#EA580C',pa:'ਰਸੋਈ',en:'Kitchen',es:'Cocina'},
+  work:{c:'#15803D',pa:'ਕੰਮ',en:'Work',es:'Trabajo'},
+  other:{c:'#475569',pa:'ਹੋਰ',en:'Other',es:'Otros'}
+};
+// base list (edit here to change); admin-added items come from Firebase
+var AMZ_BASE=[
+  {asin:'B0CTFCLNS3',cat:'faith',front:true,name:{pa:'ਖੰਡੇ ਵਾਲਾ ਲਾਕੇਟ (ਹਾਰ ਨਾਲ)',en:'Khanda pendant necklace',es:'Colgante Khanda con collar'}},
+  {asin:'B08CT8TDXR',cat:'clothes',front:true,name:{pa:'ਪੱਗ — 6.5 ਮੀਟਰ, ਕਈ ਰੰਗ',en:'Turban (pagri) 6.5 m, many colours',es:'Turbante 6,5 m, varios colores'}},
+  {asin:'B07CGR5VZ6',cat:'faith',front:true,name:{pa:'ਸਟੀਲ ਦਾ ਭਾਰੀ ਕੜਾ',en:'Heavy steel kara',es:'Kara de acero'}},
+  {asin:'B09VKCSC2P',cat:'clothes',front:true,name:{pa:'"ਚੜ੍ਹਦੀ ਕਲਾ" ਟੀ-ਸ਼ਰਟ',en:'"Chardi Kala" T-shirt',es:'Camiseta "Chardi Kala"'}},
+  {asin:'B0CZ4SXWC8',cat:'books',front:true,name:{pa:'ਸਿੱਖ ਇਤਿਹਾਸ — ਈ-ਬੁੱਕ (ਅੰਗਰੇਜ਼ੀ)',en:'Sikh History — eBook (English)',es:'Historia sij — eBook (inglés)'}}
+];
+var AMZ_DB=store.get('sb_amz_cache',{list:[]}).list||[], amzFilter='all';
+function amzAll(){ return AMZ_DB.concat(AMZ_BASE).filter(function(p){ return /^[A-Z0-9]{10}$/.test(p.asin||''); }); }
+function amzUrl(a){ return 'https://www.amazon.es/dp/'+a+'?tag='+AMZ_TAG; }
+function amzImg(a){ return 'https://ws-eu.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN='+a+'&Format=_SL500_&ID=AsinImage&MarketPlace=ES&ServiceVersion=20070822&WS=1&tag='+AMZ_TAG+'&language=es_ES'; }
+function amzCard(p){
+  var s=S[lang], k=AMZ_KINDS[p.cat]||AMZ_KINDS.other, nm=adText(p.name);
+  return '<a class="amz-card" style="--c:'+k.c+'" href="'+amzUrl(p.asin)+'" target="_blank" rel="sponsored nofollow noopener">'+
+    '<div class="amz-pic"><img src="'+amzImg(p.asin)+'" alt="'+esc(nm)+'" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')" onload="if(this.naturalWidth<20)this.parentNode.classList.add(\'noimg\')"><span class="amz-ph">'+esc(nm)+'</span></div>'+
+    '<div class="amz-body"><span class="amz-cat">'+esc(k[lang])+'</span><span class="amz-name">'+esc(nm)+'</span><span class="amz-go">'+esc(s.amzGo)+'</span></div></a>'+
+    (isAdmin && p.id ? '<div style="margin-top:6px">'+delBtn('amz',p.id)+'</div>' : '');
+}
+function renderAmz(){
+  var s=S[lang], all=amzAll();
+  $('amzStrip').style.display = all.length ? '' : 'none';
+  $('amazon').style.display = all.length || isAdmin ? '' : 'none';
+  $('amzAddBtn').style.display = isAdmin ? '' : 'none';
+  $('amzRow').innerHTML = all.filter(function(p){return p.front}).slice(0,10).map(amzCard).join('');
+  var kinds=Object.keys(AMZ_KINDS).filter(function(k){ return all.some(function(p){return p.cat===k}); });
+  $('amzChips').innerHTML = kinds.length>1 ? ['all'].concat(kinds).map(function(k){
+    var c=k==='all'?'#0B1E4A':AMZ_KINDS[k].c, lab=k==='all'?s.bizAll:AMZ_KINDS[k][lang];
+    return '<button type="button" class="biz-chip" data-amzf="'+k+'" aria-pressed="'+(amzFilter===k)+'" style="--c:'+c+'">'+esc(lab)+'</button>';
+  }).join('') : '';
+  $('amzGrid').innerHTML = all.filter(function(p){ return amzFilter==='all' || p.cat===amzFilter; }).map(function(p){ return '<div>'+amzCard(p)+'</div>'; }).join('');
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-amzf]'); if(b){ amzFilter=b.dataset.amzf; renderAmz(); }
+});
+function loadAmz(){
+  db.collection('meta').doc('amz').get().then(function(m){
+    var v=(m.exists && m.data().v)||0, c=store.get('sb_amz_cache',null);
+    if(c && c.v===v){ AMZ_DB=c.list||[]; renderAmz(); return; }
+    return db.collection('products').orderBy('at','desc').limit(60).get().then(function(q){
+      AMZ_DB=q.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; });
+      try{ localStorage.setItem('sb_amz_cache', JSON.stringify({v:v,list:AMZ_DB})); }catch(err){}
+      renderAmz();
+    });
+  }).catch(function(err){ console.warn('amz:', err && err.code); });
+}
+function bumpAmz(){ return db.collection('meta').doc('amz').set({v:Date.now()}).then(loadAmz); }
+function amzErr(m){ var e=$('amzErr'); e.textContent=m; e.style.display=m?'':'none'; }
+$('amzAddBtn').addEventListener('click',function(){
+  if(!isAdmin) return;
+  $('zCat').innerHTML=Object.keys(AMZ_KINDS).map(function(k){ return '<option value="'+k+'">'+esc(AMZ_KINDS[k][lang])+'</option>'; }).join('');
+  $('zLink').value=''; $('zName').value=''; $('zFront').checked=true; amzErr('');
+  $('amzDlg').showModal();
+});
+$('amzCancel').addEventListener('click',function(){ $('amzDlg').close(); });
+$('amzForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!(db && isAdmin)) return;
+  var m=$('zLink').value.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i);
+  if(!m){ amzErr(S[lang].amzBad); return; }
+  var p={asin:m[1].toUpperCase(), name:$('zName').value.trim(), cat:$('zCat').value, front:$('zFront').checked, at:Date.now()};
+  if(!p.name){ $('zName').focus(); return; }
+  $('amzSave').disabled=true;
+  db.collection('products').add(p).then(bumpAmz).then(function(){ $('amzDlg').close(); toast(S[lang].amzSaved); })
+    .catch(function(err){ amzErr(S[lang].postFail+((err&&err.code)||'error')); })
+    .then(function(){ $('amzSave').disabled=false; });
+});
 
 /* ---------- BUSINESS ADS (only the admin adds or removes; photos cached on the device) ---------- */
 var AD_KINDS={
@@ -1651,9 +1796,9 @@ if(CONFIG.firebase){
     auth.onAuthStateChanged(function(u){
       authUser=u||null;
       isAdmin=!!(u && ((CONFIG.adminUid && u.uid===CONFIG.adminUid) || (CONFIG.adminEmail && u.email && u.email.toLowerCase()===CONFIG.adminEmail.toLowerCase())));
-      watchOnline(); renderBiz(); renderAdmin(); renderList(); renderSlider(); renderReviews(); syncLeadSubs(); renderMine();
+      watchOnline(); renderBiz(); renderAmz(); renderAdmin(); renderList(); renderSlider(); renderReviews(); syncLeadSubs(); renderMine();
     });
-    startHeartbeat(); loadAds(); adAuto();
+    startHeartbeat(); loadAds(); adAuto(); loadAmz();
     db.collection('posts').orderBy('at','desc').limit(200).onSnapshot(function(snap){
       setConn('ok','');
       remote=snap.docs.map(function(d){var x=d.data(); x.id=d.id; return x}); renderList(); renderSlider(); syncLeadSubs(); renderMine();
