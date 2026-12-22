@@ -367,6 +367,43 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
   .radio.playing .eq i{animation:none;height:10px}
   html{scroll-behavior:auto}
 }
+
+/* ---------- COMPACT HEADER (v34): smaller flags, more room for content ---------- */
+.head-grid{padding:12px 24px 14px;gap:12px}
+.flag-side{min-height:190px}
+.pole{height:180px}
+.flag.tiranga{--fw:160px;--fh:106px}
+.flag.nishan{--fw:190px;--fh:114px}
+.site-logo svg{width:76px;height:76px}
+.center h1{margin:6px 0 4px;font-size:48px}
+.spain{margin:0 0 8px;padding:6px 14px 6px 8px;font-size:17px}
+.center .sub{margin:0 0 12px;font-size:16px}
+.radio-row{margin-top:10px}
+.flag-photo{height:100px;margin-bottom:18px}
+@media (max-width:900px){
+  .flag-side{min-height:130px}
+  .pole{height:125px}
+  .flag.tiranga{--fw:105px;--fh:70px}
+  .flag.nishan{--fw:125px;--fh:75px}
+  .center h1{font-size:38px}
+  .flag-photo{height:76px;margin-bottom:16px}
+}
+@media (max-width:520px){
+  .head-grid{padding:10px 14px 12px;gap:8px}
+  .flag-side{min-height:112px}
+  .pole{height:104px}
+  .flag.tiranga{--fw:84px;--fh:56px}
+  .flag.nishan{--fw:100px;--fh:60px}
+  .site-logo svg{width:60px;height:60px}
+  .center h1{font-size:32px;margin:4px 0 2px}
+  .spain{font-size:15px}
+  .center .sub{font-size:14px;margin:0 0 10px}
+  .flag-photo{height:62px;margin-bottom:14px}
+  .site-logo{display:none}
+  .flag-side{min-height:100px}
+  .center .sub{display:none}
+  .radio-row{margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -578,7 +615,7 @@ dialog::backdrop{background:rgba(11,30,74,.55)}
   </div>
   <div class="wrap">
     <span>© <span data-i18n="brand"></span></span>
-    <span><span data-i18n="foot"></span> · v33</span>
+    <span><span data-i18n="foot"></span> · v34</span>
   </div>
 </footer>
 
